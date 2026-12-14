@@ -1,0 +1,2175 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ระบบค้นหาโครงการในงบประมาณ พ.ศ. 2569 – 2570 | เทศบาลเมืองดอนแก้ว</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --header-band: #e9edf2;
+      --border: #d7dde5;
+      --border-strong: #c2cbd6;
+      --ink: #16202e;
+      --ink-secondary: #425268;
+      --muted: #64748b;
+      --brand: #1e40af;
+      --brand-hover: #1e3a8a;
+      --brand-soft: #eff4ff;
+      --brand-ink: #ffffff;
+      --pdf-red: #d92d20;
+      --pdf-red-soft: #fef3f2;
+      --green: #067647;
+      --green-soft: #ecfdf3;
+      --amber: #b54708;
+      --amber-soft: #fffaeb;
+      --slate-soft: #f1f5f9;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --font: "Sarabun", "TH Sarabun PSK", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-4) var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      background: var(--brand);
+      color: var(--brand-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+    }
+
+    .report-meta {
+      font-size: 0.875rem;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-4);
+    }
+
+    /* Summary KPI Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-3) var(--space-4);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.875rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.3125rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .kpi-value.is-red {
+      color: var(--pdf-red);
+    }
+
+    .kpi-value.is-green {
+      color: var(--green);
+    }
+
+    .kpi-value.is-brand {
+      color: var(--brand);
+    }
+
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Filter Toolbar */
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: var(--space-4);
+      box-shadow: var(--shadow);
+      margin-bottom: var(--space-4);
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: center;
+      margin-bottom: var(--space-3);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 300px;
+      min-width: 220px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      font: inherit;
+      font-size: 1rem;
+      padding: 9px 36px 9px 38px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--slate-soft);
+      color: var(--ink);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .seg-btn.active {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .seg-btn:focus-visible,
+    .btn:focus-visible,
+    .select-input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: flex-end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1 1 180px;
+      min-width: 150px;
+    }
+
+    .filter-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .select-input {
+      font: inherit;
+      font-size: 0.9375rem;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .select-input:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-left: auto;
+      padding-top: 4px;
+    }
+
+    .result-meta {
+      font-size: 0.9375rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .result-meta strong {
+      color: var(--ink);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border-color: var(--muted);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    /* Data Table Card */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+      font-size: 0.9375rem;
+    }
+
+    thead th {
+      background: var(--header-band);
+      color: var(--ink);
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    thead th.num {
+      text-align: right;
+    }
+
+    thead th.sortable {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    thead th.sortable:hover {
+      background: #dde3eb;
+    }
+
+    .th-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    thead th.num .th-inner {
+      justify-content: flex-end;
+    }
+
+    .sort-indicator {
+      display: inline-block;
+      width: 12px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    thead th.sorted .sort-indicator {
+      color: var(--brand);
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    tbody tr:hover {
+      background: #f5f8ff;
+    }
+
+    tbody tr.selected {
+      background: var(--brand-soft);
+    }
+
+    tbody td {
+      padding: 11px 12px;
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tbody td.num,
+    tfoot td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .num-red {
+      color: var(--pdf-red);
+      font-weight: 600;
+    }
+
+    .num-zero {
+      color: #94a3b8;
+    }
+
+    .num-strong {
+      font-weight: 700;
+    }
+
+    .fy-pill {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .fy-2569 {
+      background: #eff4ff;
+      color: #1e40af;
+      border: 1px solid #c7d7fe;
+    }
+
+    .fy-2570 {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .project-cell {
+      min-width: 260px;
+      max-width: 360px;
+    }
+
+    .project-name {
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .project-sub {
+      margin-top: 3px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .code-cell {
+      font-family: var(--mono);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .st-disbursed {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .st-encumbered {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .st-remaining {
+      background: var(--slate-soft);
+      color: var(--ink-secondary);
+    }
+
+    .st-reduced {
+      background: var(--pdf-red-soft);
+      color: var(--pdf-red);
+    }
+
+    mark {
+      background: #fef08a;
+      color: var(--ink);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    tfoot tr {
+      background: var(--surface-subtle);
+      border-top: 2px solid var(--border-strong);
+      font-weight: 700;
+    }
+
+    tfoot td {
+      padding: 12px 12px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: var(--space-8) var(--space-4);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      margin: var(--space-2) 0 var(--space-1);
+      color: var(--ink);
+      font-size: 1.125rem;
+    }
+
+    .empty-state p {
+      margin: 0 0 var(--space-4);
+      font-size: 0.9375rem;
+    }
+
+    /* Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(480px, 100vw);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      transform: translateX(100%);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      padding: var(--space-4) var(--space-6);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-3);
+      background: var(--surface-subtle);
+    }
+
+    .drawer-title {
+      margin: 6px 0 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .close-btn {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: var(--slate-soft);
+      color: var(--ink);
+    }
+
+    .drawer-body {
+      padding: var(--space-6);
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .detail-section {
+      margin-bottom: var(--space-6);
+    }
+
+    .detail-section-title {
+      margin: 0 0 var(--space-3);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .detail-list {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px 12px;
+      font-size: 0.9375rem;
+      margin: 0;
+    }
+
+    .detail-list dt {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .detail-list dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .code-copy-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy-mini-btn {
+      font: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .copy-mini-btn:hover {
+      background: var(--brand-soft);
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .budget-breakdown {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .budget-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9375rem;
+    }
+
+    .budget-row:last-child {
+      border-bottom: none;
+      background: var(--surface-subtle);
+      font-weight: 700;
+    }
+
+    .budget-row .val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .progress-bar-wrap {
+      margin-top: var(--space-3);
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--ink-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: var(--slate-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-seg-disb {
+      background: var(--green);
+      height: 100%;
+    }
+
+    .progress-seg-enc {
+      background: var(--pdf-red);
+      height: 100%;
+    }
+
+    .footer-note {
+      margin-top: var(--space-4);
+      font-size: 0.875rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    /* Main Mode Navigation Bar */
+    .nav-bar {
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-bar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+      display: flex;
+      gap: var(--space-2);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-tab {
+      font: inherit;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, 0.03);
+    }
+
+    .nav-tab.active {
+      color: var(--brand);
+      border-bottom-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .nav-tab:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: -2px;
+    }
+
+    .nav-count {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--slate-soft);
+      color: var(--ink-secondary);
+    }
+
+    .nav-tab.active .nav-count {
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .plan-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .issue-pill {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .iss-1 { background: #ecfdf3; color: #067647; border-color: #abefc6; }
+    .iss-2 { background: #fff7ed; color: #c2410c; border-color: #fed7aa; }
+    .iss-3 { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+    .iss-4 { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .iss-5 { background: #eff4ff; color: #1e40af; border-color: #c7d7fe; }
+
+    .detail-prose {
+      margin: 0;
+      padding: 10px 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .agency-cell {
+      min-width: 150px;
+      max-width: 210px;
+      color: var(--ink-secondary);
+      font-size: 0.875rem;
+    }
+
+    @media (min-width: 768px) {
+      .topbar-inner,
+      .nav-bar-inner,
+      .container {
+        padding-left: var(--space-6);
+        padding-right: var(--space-6);
+      }
+      .container {
+        padding-top: var(--space-6);
+        padding-bottom: var(--space-8);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ระบบค้นหาโครงการในงบประมาณ พ.ศ. 2569 – 2570</h1>
+          <p class="brand-subtitle">เทศบาลเมืองดอนแก้ว อำเภอแม่ริม จังหวัดเชียงใหม่ • งานก่อสร้าง (ค่าที่ดินและสิ่งก่อสร้าง)</p>
+        </div>
+      </div>
+      <div class="report-meta" id="header-meta">รายงานงบประมาณคงเหลือ ประจำเดือนกันยายน • ข้อมูล ณ วันที่พิมพ์ 14/12/2569</div>
+    </div>
+    <nav class="nav-bar" aria-label="เลือกหมวดค้นหาโครงการ">
+      <div class="nav-bar-inner" role="tablist">
+        <button type="button" class="nav-tab active" id="tab-budget" role="tab" aria-selected="true" aria-controls="view-budget" data-view="budget">
+          <span>โครงการในงบประมาณ (พ.ศ. 2569 – 2570)</span>
+          <span class="nav-count">55</span>
+        </button>
+        <button type="button" class="nav-tab" id="tab-plan" role="tab" aria-selected="false" aria-controls="view-plan" data-view="plan">
+          <span>โครงการในแผนพัฒนาท้องถิ่น (พ.ศ. 2571 – 2575)</span>
+          <span class="nav-count">127</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="view-budget" role="tabpanel" aria-labelledby="tab-budget">
+    <!-- Dynamic Summary KPIs for Filtered Results -->
+    <section class="summary-grid" aria-label="สรุปยอดงบประมาณตามเงื่อนไขที่ค้นหา">
+      <div class="kpi-card">
+        <div class="kpi-label">จำนวนโครงการที่พบ</div>
+        <div class="kpi-value is-brand" id="kpi-count">0</div>
+        <div class="kpi-sub" id="kpi-count-sub">จากทั้งหมด 55 รายการ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">งบประมาณอนุมัติ (บาท)</div>
+        <div class="kpi-value" id="kpi-approved">0.00</div>
+        <div class="kpi-sub" id="kpi-transfer-sub">โอนเพิ่ม 0 / โอนลด 0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ผูกพัน (บาท)</div>
+        <div class="kpi-value is-red" id="kpi-encumbered">0.00</div>
+        <div class="kpi-sub" id="kpi-encumbered-pct">0.0% ของงบสุทธิ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">เบิกจ่าย (บาท)</div>
+        <div class="kpi-value is-green" id="kpi-disbursed">0.00</div>
+        <div class="kpi-sub" id="kpi-disbursed-pct">0.0% ของงบสุทธิ</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">งบประมาณคงเหลือ (บาท)</div>
+        <div class="kpi-value" id="kpi-remaining">0.00</div>
+        <div class="kpi-sub" id="kpi-remaining-pct">0.0% ของงบสุทธิ</div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="toolbar-card" aria-label="เครื่องมือค้นหาและกรองข้อมูล">
+      <div class="toolbar-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="ค้นหาชื่อโครงการ, ซอย, หมู่ที่, ประเภทรายจ่าย หรือรหัสงบประมาณ (e-GP)..."
+            aria-label="ค้นหาโครงการ"
+            autocomplete="off"
+          >
+          <button type="button" id="search-clear" class="search-clear-btn" aria-label="ล้างคำค้นหา">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="segmented" role="group" aria-label="เลือกปีงบประมาณ">
+          <button type="button" class="seg-btn active" data-fy="all" aria-pressed="true">ทั้งหมด</button>
+          <button type="button" class="seg-btn" data-fy="2569" aria-pressed="false">ปีงบฯ 2569</button>
+          <button type="button" class="seg-btn" data-fy="2570" aria-pressed="false">ปีงบฯ 2570</button>
+        </div>
+      </div>
+
+      <div class="toolbar-filters">
+        <div class="filter-group">
+          <label class="filter-label" for="filter-category">ประเภทรายจ่าย</label>
+          <select id="filter-category" class="select-input">
+            <option value="all">ทั้งหมด</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-moo">พื้นที่ (หมู่ที่)</label>
+          <select id="filter-moo" class="select-input">
+            <option value="all">ทั้งหมด</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="filter-status">สถานะงบประมาณ</label>
+          <select id="filter-status" class="select-input">
+            <option value="all">ทั้งหมด</option>
+            <option value="เบิกจ่ายแล้ว">เบิกจ่ายแล้ว</option>
+            <option value="ผูกพันแล้ว">ผูกพันแล้ว</option>
+            <option value="รอผูกพัน/คงเหลือ">รอผูกพัน/คงเหลือ</option>
+            <option value="โอนลดทั้งจำนวน">โอนลดทั้งจำนวน</option>
+          </select>
+        </div>
+
+        <div class="toolbar-actions">
+          <span class="result-meta" id="result-meta">แสดง <strong>0</strong> รายการ</span>
+          <button type="button" id="reset-filters" class="btn btn-secondary" disabled>ล้างตัวกรอง</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Data Table -->
+    <section class="table-card" aria-label="ตารางรายการโครงการในงบประมาณ">
+      <div class="table-scroll">
+        <table id="projects-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="fiscal_year">
+                <span class="th-inner">ปีงบฯ <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable" data-sort="project">
+                <span class="th-inner">โครงการ <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable" data-sort="code">
+                <span class="th-inner">รหัสงบประมาณ (e-GP) <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable num" data-sort="approved">
+                <span class="th-inner">งบประมาณอนุมัติ <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable num" data-sort="transfer_in">
+                <span class="th-inner">โอนเพิ่ม <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable num" data-sort="transfer_out">
+                <span class="th-inner">โอนลด <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable num" data-sort="encumbered">
+                <span class="th-inner">ผูกพัน <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable num" data-sort="disbursed">
+                <span class="th-inner">เบิกจ่าย <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable num" data-sort="remaining">
+                <span class="th-inner">งบประมาณคงเหลือ <span class="sort-indicator">↕</span></span>
+              </th>
+              <th class="sortable" data-sort="status">
+                <span class="th-inner">สถานะ <span class="sort-indicator">↕</span></span>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+          <tfoot id="table-foot"></tfoot>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state" hidden>
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <h3>ไม่พบโครงการที่ตรงกับเงื่อนไขการค้นหา</h3>
+        <p>ลองเปลี่ยนคำค้นหา หรือปรับตัวกรองปีงบประมาณ หมู่ที่ และสถานะใหม่</p>
+        <button type="button" id="empty-reset-btn" class="btn btn-primary">แสดงโครงการทั้งหมด</button>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      <span>คลิกที่แถวรายการใดก็ได้เพื่อดูรายละเอียดโครงการและรหัส e-GP แบบเต็ม</span>
+      <span>แหล่งข้อมูล: รายงานงบประมาณคงเหลือ เทศบาลเมืองดอนแก้ว (ไฟล์ 2569.pdf และ 25701231.pdf)</span>
+    </div>
+    </div>
+
+    <!-- Local Development Plan View (2571-2575) -->
+    <div id="view-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <section class="plan-summary-grid" aria-label="สรุปงบประมาณแผนพัฒนาท้องถิ่นตามเงื่อนไขที่ค้นหา">
+        <div class="kpi-card">
+          <div class="kpi-label">จำนวนโครงการที่พบ</div>
+          <div class="kpi-value is-brand" id="plan-kpi-count">0</div>
+          <div class="kpi-sub" id="plan-kpi-count-sub">จากทั้งหมด 127 โครงการ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">รวมงบประมาณ 5 ปี (บาท)</div>
+          <div class="kpi-value" id="plan-kpi-total">0</div>
+          <div class="kpi-sub">พ.ศ. 2571 – 2575</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ปี พ.ศ. 2571 (บาท)</div>
+          <div class="kpi-value" id="plan-kpi-71">0</div>
+          <div class="kpi-sub" id="plan-kpi-71-cnt">0 โครงการ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ปี พ.ศ. 2572 (บาท)</div>
+          <div class="kpi-value" id="plan-kpi-72">0</div>
+          <div class="kpi-sub" id="plan-kpi-72-cnt">0 โครงการ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ปี พ.ศ. 2573 (บาท)</div>
+          <div class="kpi-value" id="plan-kpi-73">0</div>
+          <div class="kpi-sub" id="plan-kpi-73-cnt">0 โครงการ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ปี พ.ศ. 2574 (บาท)</div>
+          <div class="kpi-value" id="plan-kpi-74">0</div>
+          <div class="kpi-sub" id="plan-kpi-74-cnt">0 โครงการ</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ปี พ.ศ. 2575 (บาท)</div>
+          <div class="kpi-value" id="plan-kpi-75">0</div>
+          <div class="kpi-sub" id="plan-kpi-75-cnt">0 โครงการ</div>
+        </div>
+      </section>
+
+      <section class="toolbar-card" aria-label="เครื่องมือค้นหาและกรองโครงการในแผนพัฒนาท้องถิ่น">
+        <div class="toolbar-top">
+          <div class="search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="plan-search-input"
+              class="search-input"
+              placeholder="ค้นหาชื่อโครงการ, วัตถุประสงค์, เป้าหมาย, ซอย, หมู่ที่ หรือหน่วยงานรับผิดชอบ..."
+              aria-label="ค้นหาโครงการในแผนพัฒนาท้องถิ่น"
+              autocomplete="off"
+            >
+            <button type="button" id="plan-search-clear" class="search-clear-btn" aria-label="ล้างคำค้นหา">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="กรองตามปีในแผนพัฒนา">
+            <button type="button" class="seg-btn plan-yr-btn active" data-yr="all" aria-pressed="true">ทุกปี</button>
+            <button type="button" class="seg-btn plan-yr-btn" data-yr="2571" aria-pressed="false">2571</button>
+            <button type="button" class="seg-btn plan-yr-btn" data-yr="2572" aria-pressed="false">2572</button>
+            <button type="button" class="seg-btn plan-yr-btn" data-yr="2573" aria-pressed="false">2573</button>
+            <button type="button" class="seg-btn plan-yr-btn" data-yr="2574" aria-pressed="false">2574</button>
+            <button type="button" class="seg-btn plan-yr-btn" data-yr="2575" aria-pressed="false">2575</button>
+          </div>
+        </div>
+
+        <div class="toolbar-filters">
+          <div class="filter-group" style="flex: 1.5 1 240px;">
+            <label class="filter-label" for="plan-filter-issue">ประเด็นการพัฒนาท้องถิ่น</label>
+            <select id="plan-filter-issue" class="select-input">
+              <option value="all">ทั้งหมด (5 ประเด็น)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="plan-filter-agency">หน่วยงานรับผิดชอบ</label>
+            <select id="plan-filter-agency" class="select-input">
+              <option value="all">ทั้งหมด</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label" for="plan-filter-moo">พื้นที่ (หมู่ที่)</label>
+            <select id="plan-filter-moo" class="select-input">
+              <option value="all">ทั้งหมด</option>
+            </select>
+          </div>
+
+          <div class="toolbar-actions">
+            <span class="result-meta" id="plan-result-meta">แสดง <strong>0</strong> รายการ</span>
+            <button type="button" id="plan-reset-filters" class="btn btn-secondary" disabled>ล้างตัวกรอง</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-card" aria-label="ตารางโครงการในแผนพัฒนาท้องถิ่น พ.ศ. 2571 – 2575">
+        <div class="table-scroll">
+          <table id="plan-table">
+            <thead>
+              <tr>
+                <th class="sortable" data-plan-sort="issue_no">
+                  <span class="th-inner">ประเด็น / ที่ <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable" data-plan-sort="project">
+                  <span class="th-inner">โครงการ <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable" data-plan-sort="agency">
+                  <span class="th-inner">หน่วยงานรับผิดชอบ <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable num" data-plan-sort="b71">
+                  <span class="th-inner">ปี 2571 <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable num" data-plan-sort="b72">
+                  <span class="th-inner">ปี 2572 <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable num" data-plan-sort="b73">
+                  <span class="th-inner">ปี 2573 <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable num" data-plan-sort="b74">
+                  <span class="th-inner">ปี 2574 <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable num" data-plan-sort="b75">
+                  <span class="th-inner">ปี 2575 <span class="sort-indicator">↕</span></span>
+                </th>
+                <th class="sortable num" data-plan-sort="total">
+                  <span class="th-inner">รวม 5 ปี (บาท) <span class="sort-indicator">↕</span></span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="plan-table-body"></tbody>
+            <tfoot id="plan-table-foot"></tfoot>
+          </table>
+        </div>
+        <div id="plan-empty-state" class="empty-state" hidden>
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <h3>ไม่พบโครงการในแผนพัฒนาท้องถิ่นที่ตรงกับเงื่อนไข</h3>
+          <p>ลองเปลี่ยนคำค้นหา หรือปรับตัวกรองปี ประเด็นการพัฒนา หน่วยงาน หรือหมู่ที่ใหม่</p>
+          <button type="button" id="plan-empty-reset-btn" class="btn btn-primary">แสดงโครงการทั้งหมด</button>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <span>คลิกที่แถวโครงการใดก็ได้เพื่อดูวัตถุประสงค์ เป้าหมาย ผลที่คาดว่าจะได้รับ และรายละเอียดงบประมาณรายปี</span>
+        <span>แหล่งข้อมูล: แผนพัฒนาท้องถิ่น (พ.ศ. 2571 – 2575) แบบ ผ.01 และ ผ.02 เทศบาลเมืองดอนแก้ว (ไฟล์ ส่วนที่ 3.pdf)</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Detail Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+  <aside id="detail-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-project-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="drawer-badges"></div>
+        <h2 class="drawer-title" id="drawer-project-title">รายละเอียดโครงการ</h2>
+      </div>
+      <button type="button" id="drawer-close" class="close-btn" aria-label="ปิดหน้าต่างรายละเอียด">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <script id="app-data" type="application/json">[{"id": 1, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างถนน ค.ส.ล. ซอย 11/2 หมู่ที่ 9", "code": "9969031242020024", "moos": [9], "moo_label": "หมู่ที่ 9", "approved": 54000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 54000.0, "encumbered": 53500.0, "disbursed": 0.0, "remaining": 500.0, "status": "ผูกพันแล้ว"}, {"id": 2, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างถนน ค.ส.ล. ซอย 4/1 บ้านห้วยตึงเฒ่า หมู่ที่ 3", "code": "9969031242020023", "moos": [3], "moo_label": "หมู่ที่ 3", "approved": 446000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 446000.0, "encumbered": 445000.0, "disbursed": 0.0, "remaining": 1000.0, "status": "ผูกพันแล้ว"}, {"id": 3, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างถนน ค.ส.ล. ทางเข้าศาลากลางบ้าน หมู่ที่ 9", "code": "9969031242020011", "moos": [9], "moo_label": "หมู่ที่ 9", "approved": 114000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 114000.0, "encumbered": 113500.0, "disbursed": 0.0, "remaining": 500.0, "status": "ผูกพันแล้ว"}, {"id": 4, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างถนน ค.ส.ล. และรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 6 หมู่ที่ 7", "code": "9969031242020002", "moos": [7], "moo_label": "หมู่ที่ 7", "approved": 1332000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1332000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 1332000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 5, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างถนน ค.ส.ล. และวางท่อระบายน้ำ ค.ส.ล. พร้อมบ่อพัก ค.ส.ล. ซอย 6 หมู่ที่ 5", "code": "9969031242020013", "moos": [5], "moo_label": "หมู่ที่ 5", "approved": 1080000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1080000.0, "encumbered": 1080000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 6, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างท่อลอดเหลี่ยมและวางท่อระบายน้ำ บริเวณลำเหมืองฮ้อ จำนวน 3 จุด หมู่ที่ 2", "code": "9969031242020014", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 365000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 365000.0, "encumbered": 0.0, "disbursed": 340000.0, "remaining": 25000.0, "status": "เบิกจ่ายแล้ว"}, {"id": 7, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างพนังกันดินลำเหมืองสาธารณะ บริเวณบ้านพูนสุข หมู่ที่ 6", "code": "9969031242020012", "moos": [6], "moo_label": "หมู่ที่ 6", "approved": 1338000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1338000.0, "encumbered": 1338000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 8, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 2 (โชคทวี) หมู่ที่ 10", "code": "9969031242020015", "moos": [10], "moo_label": "หมู่ที่ 10", "approved": 910000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 910000.0, "encumbered": 910000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 9, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 2 หมู่ที่ 3", "code": "9969031242020003", "moos": [3], "moo_label": "หมู่ที่ 3", "approved": 694000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 694000.0, "encumbered": 694000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 10, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 5 หมู่ที่ 4", "code": "9969031242020004", "moos": [4], "moo_label": "หมู่ที่ 4", "approved": 73000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 73000.0, "encumbered": 0.0, "disbursed": 73000.0, "remaining": 0.0, "status": "เบิกจ่ายแล้ว"}, {"id": 11, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. ลำเหมืองสาธารณประโยชน์ ซอย 1 หมู่ที่ 9", "code": "9969031242020016", "moos": [9], "moo_label": "หมู่ที่ 9", "approved": 498000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 498000.0, "encumbered": 0.0, "disbursed": 450000.0, "remaining": 48000.0, "status": "เบิกจ่ายแล้ว"}, {"id": 12, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. ลำเหมืองสาธารณประโยชน์ หมู่ที่ 9", "code": "9969031242020017", "moos": [9], "moo_label": "หมู่ที่ 9", "approved": 1215000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1215000.0, "encumbered": 1215000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 13, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ซอย 13 หมู่ที่ 4", "code": "9969031242020005", "moos": [4], "moo_label": "หมู่ที่ 4", "approved": 153000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 153000.0, "encumbered": 151000.0, "disbursed": 0.0, "remaining": 2000.0, "status": "ผูกพันแล้ว"}, {"id": 14, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ซอย 38 หมู่ที่ 2", "code": "9969031242020018", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 590000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 590000.0, "encumbered": 590000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 15, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการปรังปรุงรางระบายน้ำเพื่อเพิ่มพื้นที่ผิวจราจร ถนนสายหลัก หมู่ที่ 4", "code": "9969031242020019", "moos": [4], "moo_label": "หมู่ที่ 4", "approved": 280000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 280000.0, "encumbered": 0.0, "disbursed": 206600.0, "remaining": 73400.0, "status": "เบิกจ่ายแล้ว"}, {"id": 16, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Over Lay) ซอย 17 หมู่ที่ 7", "code": "9969031242020007", "moos": [7], "moo_label": "หมู่ที่ 7", "approved": 270000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 270000.0, "encumbered": 258500.0, "disbursed": 0.0, "remaining": 11500.0, "status": "ผูกพันแล้ว"}, {"id": 17, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Over Lay) ซอย 1 ถึงคลองชลประทาน (ซอย 11) หมู่ที่ 1", "code": "9969031242020020", "moos": [1], "moo_label": "หมู่ที่ 1", "approved": 1410000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1410000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 1410000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 18, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 1 พระเจ้านั่งโก๋น หมู่ที่ 10", "code": "9969031242020025", "moos": [10], "moo_label": "หมู่ที่ 10", "approved": 0.0, "transfer_in": 657000.0, "transfer_out": 0.0, "net_budget": 657000.0, "encumbered": 657000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 19, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Over Lay) ซอย 28 หมู่ที่ 2", "code": "9969031242020008", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 632000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 632000.0, "encumbered": 632000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 20, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Over Lay) ซอย 5 - ซอย 18 หมู่ที่ 8", "code": "9969031242020021", "moos": [8], "moo_label": "หมู่ที่ 8", "approved": 928000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 928000.0, "encumbered": 928000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 21, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Over Lay) ซอย 5 หมู่ที่ 3", "code": "9969031242020022", "moos": [3], "moo_label": "หมู่ที่ 3", "approved": 380000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 380000.0, "encumbered": 364500.0, "disbursed": 0.0, "remaining": 15500.0, "status": "ผูกพันแล้ว"}, {"id": 22, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Over Lay) ถนนเลียบลำเหมืองสา ช่วงสะพานเชื่อม หมู่ที่ 5 - หมู่ที่ 6", "code": "9969031242020001", "moos": [5, 6], "moo_label": "หมู่ที่ 5, หมู่ที่ 6", "approved": 446000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 446000.0, "encumbered": 429500.0, "disbursed": 0.0, "remaining": 16500.0, "status": "ผูกพันแล้ว"}, {"id": 23, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต ซอย 12 หมู่ที่ 8", "code": "9969031242020006", "moos": [8], "moo_label": "หมู่ที่ 8", "approved": 548000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 548000.0, "encumbered": 548000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 24, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต ซอย 4 หมู่ที่ 10", "code": "9969031242020010", "moos": [10], "moo_label": "หมู่ที่ 10", "approved": 657000.0, "transfer_in": 0.0, "transfer_out": 657000.0, "net_budget": 0.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 0.0, "status": "โอนลดทั้งจำนวน"}, {"id": 25, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนแอสฟัลท์ติกคอนกรีต ถนนซอย 26 หมู่ที่ 5", "code": "9969031242020009", "moos": [5], "moo_label": "หมู่ที่ 5", "approved": 598000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 598000.0, "encumbered": 598000.0, "disbursed": 0.0, "remaining": 0.0, "status": "ผูกพันแล้ว"}, {"id": 26, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าปรับปรุงที่ดินและสิ่งก่อสร้าง", "project": "ปรับปรุงอาคารบุญญาภรณ์รัฐราษฏร์อุทิศ", "code": "9969031242040001", "moos": [], "moo_label": "ไม่ระบุหมู่", "approved": 0.0, "transfer_in": 317000.0, "transfer_out": 0.0, "net_budget": 317000.0, "encumbered": 0.0, "disbursed": 316000.0, "remaining": 1000.0, "status": "เบิกจ่ายแล้ว"}, {"id": 27, "fiscal_year": "2569", "source_file": "2569.pdf", "page": 7, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าชดเชยสัญญาแบบปรับราคาได้ (ค่า K)", "project": "ค่าชดเชยสัญญาแบบปรับราคาได้ (ค่า K)", "code": "9969031242030001", "moos": [], "moo_label": "ไม่ระบุหมู่", "approved": 0.0, "transfer_in": 30000.0, "transfer_out": 0.0, "net_budget": 30000.0, "encumbered": 0.0, "disbursed": 4800.0, "remaining": 25200.0, "status": "เบิกจ่ายแล้ว"}, {"id": 28, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "ก่อสร้างพนังกันดิน บริเวณลำเหมืองสาธารณประโยชน์ ซอย 5 หมู่ที่ 10", "code": "9970031242010006", "moos": [10], "moo_label": "หมู่ที่ 10", "approved": 397000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 397000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 397000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 29, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างถนน ค.ส.ล. บ้านมั่นคง ซอย 25 บ้านเลขที่ 102 หมู่ที่ 2", "code": "9970031242010008", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 118000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 118000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 118000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 30, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. ตั้งแต่บ้านเลขที่ 19/4 ถึงบ้านเลขที่ 90 หมู่ที่ 9", "code": "9970031242010009", "moos": [9], "moo_label": "หมู่ที่ 9", "approved": 1365000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1365000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 1365000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 31, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 1, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ซอย 26 หมู่ที่ 5", "code": "9970031242010011", "moos": [5], "moo_label": "หมู่ที่ 5", "approved": 100000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 100000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 100000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 32, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ตั้งแต่ศาลากลางบ้านถึงสะพานทางเข้าสถานีวิทยุ หมู่ที่ 10", "code": "9970031242010004", "moos": [10], "moo_label": "หมู่ที่ 10", "approved": 164000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 164000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 164000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 33, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ถนนสายหลัก หมู่ที่ 2", "code": "9970031242010005", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 721000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 721000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 721000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 34, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ถนนสายหลัก หมู่ที่ 6", "code": "9970031242010007", "moos": [6], "moo_label": "หมู่ที่ 6", "approved": 928000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 928000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 928000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 35, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ถนนสายหลัก หมู่ที่ 7", "code": "9970031242010012", "moos": [7], "moo_label": "หมู่ที่ 7", "approved": 540000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 540000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 540000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 36, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 2, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. ถนนสายหลัก หมู่ที่ 9", "code": "9970031242010013", "moos": [9], "moo_label": "หมู่ที่ 9", "approved": 271000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 271000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 271000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 37, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. และปรับปรุงฝารางระบายน้ำ ถนนสายหลัก หน้าตลาดสดป่าแงะ - ข่วงฅนเมืองดอนแก้ว หมู่ที่ 4", "code": "9970031242010014", "moos": [4], "moo_label": "หมู่ที่ 4", "approved": 524000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 524000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 524000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 38, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. และปรับปรุงฝารางระบายน้ำ ถนนสายหลัก หมู่ที่ 1", "code": "9970031242010015", "moos": [1], "moo_label": "หมู่ที่ 1", "approved": 1438000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1438000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 1438000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 39, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการขยายไหล่ทาง ค.ส.ล. และปรับปรุงฝารางระบายน้ำ ถนนสายหลัก หมู่ที่ 3", "code": "9970031242010016", "moos": [3], "moo_label": "หมู่ที่ 3", "approved": 416000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 416000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 416000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 40, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 3, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 10 และซอย 14 หมู่ที่ 8", "code": "9970031242010001", "moos": [8], "moo_label": "หมู่ที่ 8", "approved": 1490000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1490000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 1490000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 41, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 11 ซอย 22/2 และซอย 22/3 หมู่ที่ 5", "code": "9970031242010017", "moos": [5], "moo_label": "หมู่ที่ 5", "approved": 955000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 955000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 955000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 42, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 11 หมู่ที่ 1", "code": "9970031242010018", "moos": [1], "moo_label": "หมู่ที่ 1", "approved": 414000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 414000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 414000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 43, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 1 หมู่ที่ 3", "code": "9970031242010019", "moos": [3], "moo_label": "หมู่ที่ 3", "approved": 1077000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 1077000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 1077000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 44, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 4, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 2 และซอย 6 หมู่ที่ 4", "code": "9970031242010020", "moos": [4], "moo_label": "หมู่ที่ 4", "approved": 600000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 600000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 600000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 45, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 2 หมู่ที่ 6", "code": "9970031242010002", "moos": [6], "moo_label": "หมู่ที่ 6", "approved": 245000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 245000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 245000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 46, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 3และซอย 5 หมู่ที่ 7", "code": "9970031242010021", "moos": [7], "moo_label": "หมู่ที่ 7", "approved": 812000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 812000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 812000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 47, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 3 หมู่ที่ 2", "code": "9970031242010003", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 268000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 268000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 268000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 48, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 5, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 7 หมู่ที่ 3", "code": "9970031242010022", "moos": [3], "moo_label": "หมู่ที่ 3", "approved": 361000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 361000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 361000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 49, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าก่อสร้างสิ่งสาธารณูปการ", "project": "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต ซอย 4 หมู่ที่ 10", "code": "9970031242010010", "moos": [10], "moo_label": "หมู่ที่ 10", "approved": 657000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 657000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 657000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 50, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าปรับปรุงที่ดินและสิ่งก่อสร้าง", "project": "โครงการปรับปรุงฝารางระบายน้ำ ซอย 13 และซอย 14 หมู่ที่ 5", "code": "9970031242040001", "moos": [5], "moo_label": "หมู่ที่ 5", "approved": 306000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 306000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 306000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 51, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าปรับปรุงที่ดินและสิ่งก่อสร้าง", "project": "โครงการปรับปรุงฝารางระบายน้ำ ซอย 6 หมู่ที่ 4", "code": "9970031242040003", "moos": [4], "moo_label": "หมู่ที่ 4", "approved": 400000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 400000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 400000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 52, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าปรับปรุงที่ดินและสิ่งก่อสร้าง", "project": "โครงการปรับปรุงฝารางระบายน้ำถนนสายหลัก หมู่ที่ 2", "code": "9970031242040004", "moos": [2], "moo_label": "หมู่ที่ 2", "approved": 257000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 257000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 257000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 53, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าปรับปรุงที่ดินและสิ่งก่อสร้าง", "project": "โครงการปรับปรุงฝารางระบายน้ำถนนสายหลัก หมู่ที่ 7", "code": "9970031242040005", "moos": [7], "moo_label": "หมู่ที่ 7", "approved": 164000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 164000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 164000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 54, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 6, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าปรับปรุงที่ดินและสิ่งก่อสร้าง", "project": "โครงการปรับปรุงรางระบายน้ำ ซอย 22 หมู่ที่ 8", "code": "9970031242040002", "moos": [8], "moo_label": "หมู่ที่ 8", "approved": 214000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 214000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 214000.0, "status": "รอผูกพัน/คงเหลือ"}, {"id": 55, "fiscal_year": "2570", "source_file": "25701231.pdf", "page": 7, "work": "งานก่อสร้าง", "expense": "ค่าที่ดินและสิ่งก่อสร้าง", "category": "ค่าชดเชยสัญญาแบบปรับราคาได้ (ค่า K)", "project": "ค่าชดเชยสัญญาแบบปรับราคาได้ (ค่า K)", "code": "9970031242030001", "moos": [], "moo_label": "ไม่ระบุหมู่", "approved": 40000.0, "transfer_in": 0.0, "transfer_out": 0.0, "net_budget": 40000.0, "encumbered": 0.0, "disbursed": 0.0, "remaining": 40000.0, "status": "รอผูกพัน/คงเหลือ"}]</script>
+  <script id="plan-data" type="application/json">{"issues": ["1. การพัฒนาเมืองแห่งสุขภาวะและชุมชนดูแลประคับประคอง (Wellness \u0026 Caring Community)", "2. การยกระดับเศรษฐกิจชุมชนด้วยการท่องเที่ยวเชิงนิเวศและวัฒนธรรมล้านนาสร้างสรรค์ (Eco-Cultural Tourism)", "3. การจัดการสิ่งแวดล้อมยั่งยืนและการรับมือการเปลี่ยนแปลงสภาพภูมิอากาศ (Sustainable Environment \u0026 Climate Action)", "4. การบริหารจัดการเมืองอัจฉริยะและการมีส่วนร่วมของพลเมือง (Smart \u0026 Inclusive Governance)", "5. การพัฒนาโครงสร้างพื้นฐานยืดหยุ่นและอารยสถาปัตย์เพื่อทุกคน (Resilient Infrastructure \u0026 Universal Design)"], "agencies": ["กองสาธารณสุขและสิ่งแวดล้อม", "กองสวัสดิการสังคม", "กรรมการบ้านบ่อปุ๊ หมู่ 1", "กรรมการหมู่บ้าน หมู่ 2", "กรรมการหมู่บ้าน หมู่ 3", "กรรมการหมู่บ้าน หมู่ 4", "กรรมการหมู่บ้าน หมู่ 5", "กรรมการหมู่บ้าน หมู่ 6", "กรรมการหมู่บ้าน หมู่ 7", "กรรมการหมู่บ้าน หมู่ 8", "กรรมการหมู่บ้าน หมู่ 9", "กรรมการหมู่บ้าน หมู่ 10", "วัดดาราภิมุข", "ศูนย์ศึกษาพระพุทธศาสนาวันอาทิตย์วัดดอนแก้ว", "วัดโสภณาราม", "วัดสันเหมืองประชาราม", "วัดพระนอน (ขอนม่วง)", "ชมรมอนุรักษ์ศิลปวัฒนธรรมและการแสดงพื้นบ้านล้านนา ตำบลดอนแก้ว", "ชมรมศิลปวัฒนธรรมและหัตถกรรมเมืองดอนแก้ว", "อำเภอแม่ริม", "กองการศึกษา", "สภาวัฒนธรรมตำบลดอนแก้ว", "วัดปิยาราม", "กองส่งเสริมการเกษตร", "งานป้องกันฯ สำนักปลัด", "โรงเรียนบ้านพระนอน ต.ดอนแก้ว อ.แม่ริม", "โรงเรียนบ้านดอนแก้ว", "สำนักปลัด", "กองช่าง"], "objs": ["ตรวจสอบและติดตามเฝ้าระวังคุณภาพน้ำประปาหมู่บ้านตามเกณฑ์มาตรฐานกรมอนามัย สร้างความตระหนักถึงความปลอดภัยของน้ำอุปโภคบริโภค และจัดทำฐานข้อมูลพัฒนาคุณภาพน้ำ", "สร้างความรู้ความเข้าใจและความตระหนักในการดูแลรักษาคลองแม่ข่า พัฒนาและแก้ไขปัญหาคลองแม่ข่าในพื้นที่ตำบลดอนแก้ว", "เพื่อป้องกันการแพร่ระบาดของโรคพิษสุนัขบ้าในชุมชนทั้งในคนและในสัตว์", "ควบคุมจำนวนประชากรสุนัขและแมวด้อยโอกาสในตำบลดอนแก้ว", "พัฒนาศักยภาพอาสาสมัครดูแลสุขภาพสัตว์", "เสริมพลังใจและฟื้นฟูสุขภาพจิตแก่สตรีในตำบลดอนแก้ว ลดความเครียด เสริมทัศนคติเชิงบวก และพัฒนากลุ่มแกนนำสตรีให้เป็นที่ปรึกษาเบื้องต้นในชุมชน", "ส่งเสริมคุณภาพชีวิตและสุขภาวะ 4 มิติในกลุ่มผู้สูงอายุ สร้างแกนนำผู้สูงอายุให้บริหารจัดการชมรมอย่างยั่งยืน และเป็นบุคคลต้นแบบแก่คนรุ่นหลัง", "ให้ผู้สูงอายุใช้สมาร์ทโฟนและแอปพลิเคชันพื้นฐานได้ เสริมภูมิคุ้มกันแยกแยะข่าวปลอม (Fake News) และประยุกต์ใช้เทคโนโลยีและ AI ดูแลสุขภาพและฝึกสมอง", "เพื่อทราบข้อมูลชุมชนด้านเศรษฐกิจ สังคม การเมือง การปกครอง การศึกษา ศาสนา วัฒนธรรม และประเพณี นำมาประมวลผลวิเคราะห์ประกอบการวางแผนพัฒนา", "ปรับปรุงภูมิทัศน์และสภาพแวดล้อมบริเวณฌาปนสถานให้สะอาด ร่มรื่น สวยงาม เป็นระเบียบเรียบร้อย และอำนวยความสะดวกปลอดภัยแก่ประชาชน", "เรียนรู้และมีส่วนร่วมหล่อเทียนประดิษฐ์ตกแต่งเทียนพรรษา ส่งเสริมความสามัคคีและรวมพลัง บวร (บ้าน วัด โรงเรียน)", "อนุรักษ์สืบสานขนบธรรมเนียมประเพณีลอยกระทงและศิลปวัฒนธรรมทางพุทธศาสนา สร้างจิตสำนึกหวงแหนศิลปวัฒนธรรม", "อนุรักษ์สืบสานประเพณีแห่ไม้ค้ำโพธิ์ ทำนุบำรุงศาสนาและต้นโพธิ์ในวัด ส่งเสริมความสามัคคีพลัง บวร", "สืบทอดประเพณีวัฒนธรรมและภูมิปัญญาท้องถิ่น ส่งเสริมการมีส่วนร่วมของประชาชน เด็กและเยาวชนให้รักและหวงแหนวัฒนธรรม", "สืบทอดประเพณีวัฒนธรรมและภูมิปัญญาท้องถิ่น ส่งเสริมการมีส่วนร่วมของประชาชน เด็กและเยาวชน", "สืบทอดประเพณีท้องถิ่นและศิลปวัฒนธรรมของชุมชนบ้านพระนอน สร้างความรักหวงแหนและคัดกรองวัฒนธรรมใหม่ๆ", "รักษาวัฒนธรรมอันดีงามของชาวล้านนา สร้างความสามัคคีหมู่คณะศรัทธา และให้วัดเป็นศูนย์กลางทางวัฒนธรรม", "จัดโครงการวันพระราชชายาเจ้าดารารัศมี ประจำปี 2571 – 2575", "ส่งเสริมให้เด็ก เยาวชน และประชาชนใกล้ชิดพระพุทธศาสนา เป็นศูนย์เรียนรู้คุณธรรมจริยธรรม และบูรณาการพลังบวรกับราชการ", "เป็นศูนย์รวมฝึกอบรมพัฒนาและทบทวนทักษะอาชีพเพื่อสร้างรายได้ลดรายจ่าย และสร้างความร่วมมือกับหน่วยงานพัฒนาอาชีพ", "สร้างพื้นที่ตลาดและช่องทางจำหน่ายแก่กลุ่มวิสาหกิจชุมชน กลุ่มอาชีพสตรี และเกษตรกร ยกระดับบรรจุภัณฑ์ และประชาสัมพันธ์การท่องเที่ยวเชิงวัฒนธรรม", "พัฒนาระบบรับรองมาตรฐานอาหารปลอดภัย ยกระดับบรรจุภัณฑ์ จัดตั้งตลาดชุมชนควบคู่ตลาดออนไลน์ และเชื่อมโยงเครือข่ายเกษตรกรกับร้านอาหารและโรงเรียน", "ให้พระภิกษุ สามเณร ได้ศึกษาหลักธรรมนำไปประยุกต์ใช้ สร้างศาสนทายาทและพัฒนาการศึกษาของสงฆ์", "ส่งเสริมจรรโลงพระพุทธศาสนา รักษามรดกทางวัฒนธรรมและจารีตประเพณี และสร้างความสามัคคีร่วมจัดขบวนแห่เครื่องสักการะ", "ส่งเสริมจรรโลงพระพุทธศาสนา รักษามรดกทางวัฒนธรรมและจารีตประเพณี และสร้างความสามัคคีร่วมจัดกิจกรรม", "ส่งเสริมให้ประชาชนและเยาวชนเรียนรู้ สืบทอด และสร้างจิตสำนึกรักหวงแหนศิลปวัฒนธรรมประเพณีและภูมิปัญญาท้องถิ่น", "ส่งเสริมประชาชนให้เกิดความรู้เทคโนโลยีใหม่ๆ มีกิจกรรมกลุ่มแลกเปลี่ยนความคิดเห็น และนำเทคโนโลยีไปใช้สร้างกลไกการตลาดที่ยั่งยืน", "สืบทอดประเพณีวัฒนธรรมและภูมิปัญญาท้องถิ่น ส่งเสริมการมีส่วนร่วมของประชาชนและเยาวชน", "สนับสนุนกิจกรรมงานมหกรรมไม้ดอกไม้ประดับจังหวัดเชียงใหม่ เผยแพร่ศิลปวัฒนธรรมประเพณีพื้นบ้านและส่งเสริมการท่องเที่ยวอำเภอแม่ริม", "ส่งเสริมให้ประชาชนน้อมนำหลักธรรมควบคู่อนุรักษ์ศิลปวัฒนธรรมประเพณี และบำเพ็ญประโยชน์ในวันสำคัญทางศาสนา", "เทิดทูนสถาบันพระมหากษัตริย์ ดำเนินงานพระราชพิธีสมพระเกียรติ เสริมสร้างการมีส่วนร่วม และประชาสัมพันธ์พิพิธภัณฑ์พระตำหนักดาราภิรมย์", "อนุรักษ์ส่งเสริมวัฒนธรรมประเพณีล้านนาไทย ให้ประชาชนน้อมคารวะผู้อาวุโส และเป็นมรดกสืบทอดให้อนุชนรุ่นหลัง", "ส่งเสริมให้ประชาชนและเยาวชนเรียนรู้สืบทอดวัฒนธรรมประเพณีท้องถิ่น สร้างจิตสำนึกรักหวงแหน และพบปะร่วมกันทุกหมู่บ้าน", "อนุรักษ์และส่งเสริมวัฒนธรรมประเพณีอันดีงามของล้านนาไทย ส่งเสริมการมีส่วนร่วม และปลูกฝังจิตสำนึกรักวัฒนธรรม", "ส่งเสริมให้ประชาชน เด็ก และเยาวชนรู้จักการประกอบอาหารพื้นเมืองและพืชผักพื้นบ้าน และสืบทอดภูมิปัญญาอาหารพื้นเมือง", "รำลึกถึงพระมหากรุณาธิคุณของเจ้าดารารัศมี พระราชชายาฯ และสืบสานพระปณิธานในการอนุรักษ์วัฒนธรรมประเพณีพื้นบ้าน", "เสริมสร้างประชาชนให้เป็นคนดี ยึดมั่นในประเพณีไทยและท้องถิ่น รับฟังโอวาทธรรม และปลูกฝังคุณธรรมจริยธรรม", "ให้เด็ก เยาวชน ประชาชนสืบสานวัฒนธรรมประเพณีพื้นบ้านล้านนา เผยแพร่ศิลปวัฒนธรรมและแหล่งเรียนรู้ในตำบลดอนแก้ว", "แสดงความเคารพกตัญญูต่อผู้สูงอายุ ส่งเสริมความอบอุ่นในครอบครัว สร้างความสามัคคี และสืบสานประเพณีสงกรานต์", "ส่งเสริมสนับสนุนให้ประชาชนมีความรู้การปลูกผักในพื้นที่จำกัด และปลูกผักเพื่อการบริโภคในครัวเรือน", "ส่งเสริมให้ประชาชนเรียนรู้ขั้นตอนและวิธีการประกอบอาชีพเกษตรกรรมที่สร้างรายได้และสอดคล้องกับบริบทสังคมเมือง", "ส่งเสริมและสนับสนุนให้ผู้ประกอบอาชีพเกษตรกรรมผลิตสินค้าเกษตรที่มีคุณภาพตามมาตรฐานการรับรองระดับจังหวัดขึ้นไป", "เพื่อกำจัดขยะอินทรีย์และเศษใบไม้จากชุมชนมาใช้ประโยชน์ในการผลิตปุ๋ยหมัก", "เพิ่มพื้นที่สีเขียวและปรับปรุงภูมิทัศน์บำรุงรักษาพื้นที่สาธารณะภายในตำบล", "สนองพระราชดำริฯ และขับเคลื่อนการดำเนินงานตามแผนการดำเนินงานฐานทรัพยากรท้องถิ่นตำบลดอนแก้ว", "ทดลองใช้วิธีการทางชีวภาพกำจัดเศษอาหารในตำบล และลดการพึ่งพาหน่วยงานภายนอกในการขนส่งกำจัด", "รณรงค์เฝ้าระวังไฟป่าลดหมอกควัน สร้างภาพลักษณ์ที่ดีให้เชียงใหม่ สร้างความเชื่อมั่นนักท่องเที่ยว และบูรณาการภาคีเครือข่าย", "ส่งเสริมการคัดแยกขยะจากแหล่งกำเนิดระดับครัวเรือนและตำบล รณรงค์สร้างจิตสำนึก และลดปริมาณขยะจากต้นทาง", "ให้กลุ่มเสี่ยงและประชาชนทั่วไปดูแลป้องกันสุขภาพจากฝุ่น PM 2.5 ได้ถูกวิธี และติดตามคุณภาพอากาศได้ด้วยตนเอง", "ให้นักเรียนเข้าใจแยกประเภทขยะรีไซเคิลและกำจัดขยะอย่างถูกวิธี สร้างระเบียบวินัย การทำงานหมู่คณะ และสร้างมูลค่าเพิ่มให้ขยะ", "ให้การเก็บ ขน และกำจัดขยะมูลฝอยมีประสิทธิภาพถูกหลักสุขาภิบาล รักษาความสะอาด และป้องกันปัญหาขยะตกค้าง", "เพื่อบริการนักท่องเที่ยวและเตรียมความพร้อมช่วงเทศกาล", "เพื่อเป็นการเตรียมความพร้อมในกรณีเกิดเหตุสาธารณภัยต่างๆ", "เพื่อให้โรงเรียนในสังกัดเป็นสถานที่ปลอดยาเสพติด", "เพื่อเสริมสร้างทักษะการป้องกันการจมน้ำในเด็กอายุต่ำกว่า 15 ปี", "เพื่อให้ความรู้ด้านอัคคีภัยและดับเพลิงเบื้องต้นแก่ประชาชนตำบลดอนแก้ว", "พัฒนาภูมิทัศน์สภาพแวดล้อมโรงเรียนให้สะอาดสวยงามปลอดภัย รองรับการจัดกิจกรรมบริการชุมชน และส่งเสริมความร่วมมือโรงเรียน-ชุมชน", "ให้นักเรียน ครู และบุคลากรโรงเรียนบ้านดอนแก้ว มีระบบสาธารณูปโภคที่อำนวยความสะดวก ปลอดภัย มีคุณภาพชีวิตที่ดี", "พัฒนาทักษะชีวิต สร้างความรู้ทักษะรูปแบบต่างๆ และให้เด็กและเยาวชนวางแผนชีวิตด้วยตนเองได้อย่างถูกต้อง", "สร้างความเข้าใจระหว่างวัยและการสื่อสารเชิงบวก ส่งเสริมทักษะรู้เท่าทันสื่อดิจิทัล และสร้างเกราะป้องกันสุขภาพจิตในครอบครัว", "ยกระดับขีดความสามารถคณะทำงานศูนย์พัฒนาครอบครัว สร้างระบบทำงานเชิงรุกเข้าถึงครอบครัวเปราะบาง และบูรณาการเครือข่ายราชการ", "สร้างเครือข่ายแลกเปลี่ยนความรู้ด้านอาชีพ ครอบครัว สุขภาพ และรณรงค์บทบาทสตรีให้มีส่วนร่วมแก้ไขปัญหาสังคม", "พัฒนาศักยภาพการทำงานแก่คณะกรรมการพัฒนาสตรี ส่งเสริมการรวมกลุ่ม และแลกเปลี่ยนเรียนรู้ประสบการณ์กับพื้นที่อื่น", "สร้างองค์ความรู้เรื่องโทษและภัยยาเสพติด การบำบัดรักษา สร้างแกนนำเผยแพร่ความรู้ และสร้างแนวร่วมเครือข่ายป้องกันยาเสพติดอย่างเป็นระบบ", "สนับสนุนงบประมาณค่าอาหารกลางวันให้โรงเรียนในเขตพื้นที่ตำบลดอนแก้ว เพื่อให้นักเรียนได้รับอาหารกลางวันและลดภาวะทุพโภชนาการ", "เพื่อจ่ายเป็นค่าอาหารเสริม (นม) ให้กับศูนย์พัฒนาเด็กเล็กและโรงเรียนในเขตพื้นที่ตำบลดอนแก้ว", "เพื่อส่งเสริมกิจกรรมการออกกำลังกายและกิจกรรมนันทนาการของประชาชนในตำบลดอนแก้ว", "เพื่อให้เด็กและเยาวชนได้ร่วมกิจกรรมและแสดงออกในทางสร้างสรรค์", "พัฒนาความรู้ความสามารถให้สมาชิกสภาท้องถิ่นและผู้นำท้องที่ นำไปเสริมสร้างความเข้มแข็งแก่ชุมชนในทุกด้าน", "เพื่อใช้เป็นสถานที่ทำกิจกรรมของประชาชน", "เพื่อให้ประชาชนสามารถสัญจรไปมาได้สะดวกมากขึ้น", "เพื่อแก้ไขปัญหาน้ำท่วมขังในช่วงฤดูฝน", "เพื่อให้ประชาชนสามารถสัญจรไปมาได้สะดวกมากขึ้น และแก้ไขปัญหาน้ำท่วมขังในช่วงฤดูฝน", "เพื่อเพิ่มประสิทธิภาพการระบายน้ำของลำเหมืองสาธารณประโยชน์", "ปรับปรุงฝารางระบายน้ำเพื่อเพิ่มพื้นที่ผิวจราจร", "เพื่อเพิ่มพื้นที่ผิวจราจร ให้ประชาชนสัญจรได้สะดวก"], "outs": ["มีฐานข้อมูลและการติดตามเฝ้าระวังคุณภาพน้ำประปาหมู่บ้านอย่างสม่ำเสมอ ประชาชนตระหนักถึงความปลอดภัยของน้ำอุปโภคบริโภค", "คลองแม่ข่าได้รับการพัฒนาแก้ไขปัญหาตรงตามความต้องการของชุมชน ประชาชนและผู้นำมีส่วนร่วมดูแลใช้ประโยชน์อย่างมีคุณค่า", "ไม่พบโรคพิษสุนัขบ้าทั้งในคนและในสัตว์ในพื้นที่ตำบลดอนแก้ว", "ไม่พบลูกสุนัขและแมวในที่สาธารณะในตำบล", "อาสาสมัครสามารถนำความรู้ไปใช้ในการปฏิบัติงานอย่างดี", "สตรีดอนแก้วมีสุขภาพจิตดีขึ้น เกิดระบบเพื่อนช่วยเพื่อนลดความเสี่ยงภาวะซึมเศร้า แกนนำสตรีเป็นที่ปรึกษาแก่คนในชุมชนได้", "มีกระบวนการเรียนรู้ทางสังคมและการมีส่วนร่วมจากภาคีเครือข่าย สมาชิกโรงเรียนฮอมสุขเพิ่มขึ้นและสืบทอดภูมิปัญญารุ่นสู่รุ่น", "ผู้สูงอายุมีความสุขกับการเรียนรู้สิ่งใหม่ในโลกดิจิทัล และแยกแยะข่าวปลอมของมิจฉาชีพได้", "อาสาสมัครจัดเก็บข้อมูลได้อย่างถูกต้อง และมีข้อมูลชุมชนทุกด้านสำหรับวางแผนพัฒนาเศรษฐกิจและสังคมของท้องถิ่น", "ฌาปนสถานมีภูมิทัศน์ร่มรื่นสวยงามเป็นระเบียบ ประชาชนพึงพอใจและได้รับความสะดวกปลอดภัยในการร่วมพิธีกรรม", "สืบทอดวัฒนธรรมอย่างต่อเนื่อง กระตุ้นเศรษฐกิจชุมชน และเรียนรู้ขั้นตอนการทำเทียนพรรษา", "เกิดความตระหนักและภาคภูมิใจในวัฒนธรรมประเพณี ชุมชนเข้มแข็ง และลดปริมาณขยะที่เป็นพิษต่อแหล่งน้ำ", "สืบทอดประเพณีอย่างต่อเนื่อง ดูแลค้ำจุนต้นโพธิ์ เกิดความรักสามัคคีและภาคภูมิใจในรากเหง้าท้องถิ่น", "ประเพณีวัฒนธรรมท้องถิ่นของชุมชนได้รับการสืบทอด และประชาชนมีส่วนร่วมอนุรักษ์", "ประเพณีวัฒนธรรมท้องถิ่นได้รับการสืบทอด ประชาชนและเยาวชนเกิดจิตสำนึกอนุรักษ์ฟื้นฟู", "รักษาและสืบทอดประเพณีอันดีงาม เกิดความสามัคคี ปลูกฝังจริยธรรมความกตัญญูกตเวทิตาคุณ", "รักษาและสืบทอดประเพณีอันดีงาม เกิดความสามัคคี ปลูกฝังจริยธรรม และเผยแผ่พระเกียรติยศคู่แผ่นดินล้านนา", "เด็ก เยาวชน และประชาชนน้อมนำธรรมะไปปฏิบัติในชีวิตประจำวัน และเกิดศูนย์เรียนรู้คุณธรรมที่ยั่งยืน", "ประชาชนเกิดทักษะตามมาตรฐานอาชีพ มีโอกาสเพิ่มรายได้ และเกิดความร่วมมือกับหน่วยงานเครือข่าย", "เศรษฐกิจชุมชนหมุนเวียนกระจายรายได้สู่ครัวเรือนโดยตรง ประชาชนเกิดความภาคภูมิใจในทรัพยากรและภูมิปัญญาท้องถิ่น", "ประชาชนบริโภคอาหารปลอดภัย เกิดการจ้างงานกระจายรายได้ และเกิดวงจรการผลิตที่เป็นมิตรต่อสิ่งแวดล้อมลดการใช้สารเคมี", "พระภิกษุ สามเณร เข้าใจหลักธรรมและเผยแผ่พระพุทธศาสนา อุบาสก อุบาสิกาปฏิบัติตนตามหลักธรรม", "รักษาและสืบทอดประเพณีอันดีงามให้คงอยู่ และเกิดความรักความสามัคคีในหมู่คณะ", "ประชาชนในพื้นที่และใกล้เคียงร่วมรักษาวัฒนธรรมและสืบสานจารีตประเพณีอันเก่าแก่เป็นมรดกท้องถิ่น", "ผู้เข้าร่วมสามารถนำกิจกรรมไปเผยแพร่และต่อยอดได้ และมีความพึงพอใจในการร่วมกิจกรรม", "ประชาชนเรียนรู้เทคโนโลยีใหม่ๆ และนำไปประยุกต์ใช้ในชีวิตประจำวันให้เกิดกลไกการตลาดที่ยั่งยืน", "เยาวชนและประชาชนได้เรียนรู้การประดิษฐ์โคมไฟ ช่อตุง ช่อดอกไม้ไหวล้านนา และร่วมอนุรักษ์วัฒนธรรมท้องถิ่น", "เยาวชนและประชาชนได้เรียนรู้ศิลปะด้านดนตรีพื้นเมือง และเกิดจิตสำนึกอนุรักษ์วัฒนธรรมท้องถิ่น", "เยาวชนและประชาชนได้เรียนรู้ศิลปะด้านการแสดงพื้นบ้าน และเกิดจิตสำนึกอนุรักษ์วัฒนธรรมท้องถิ่น", "นักท่องเที่ยวรู้จักอำเภอแม่ริม ผลิตภัณฑ์ OTOP และศิลปวัฒนธรรม ส่วนราชการและประชาชนมีส่วนร่วมในเทศกาลสำคัญ", "ประชาชน พุทธศาสนิกชน นิสิต นักศึกษา และพ่อค้ามีส่วนร่วมจัดกิจกรรมวันสำคัญทางศาสนาและประเพณี", "การประสานงานจัดกิจกรรมเป็นระบบรวดเร็ว ส่วนราชการและภาคเอกชนร่วมแสดงความจงรักภักดี", "อนุรักษ์และสืบทอดวัฒนธรรมประเพณี ประชาชนแสดงมุทิตาจิตต่อผู้อาวุโส ผู้สูงอายุมีความสุขและภาคภูมิใจ", "ประชาชนมีความสมัครสมานสามัคคี แสดงความสามารถด้านภูมิปัญญาท้องถิ่น และตระหนักถึงความสำคัญของประเพณี", "ประชาชนในตำบลดอนแก้วมีความสามัคคีและได้แสดงความสามารถด้านวัฒนธรรมประเพณีและภูมิปัญญาท้องถิ่น", "ประชาชน เด็ก และเยาวชนรู้จักวิธีการประกอบอาหารพื้นเมือง พืชผักพื้นบ้าน และร่วมกันสืบทอดภูมิปัญญาท้องถิ่น", "ประชาชนร่วมรำลึกพระกรุณาธิคุณและสืบสานอนุรักษ์วัฒนธรรมประเพณีพื้นบ้าน", "ประชาชนมีความพร้อมจัดพิธีทำบุญตักบาตรทำนุบำรุงพระพุทธศาสนา ได้รับธรรมะ และเป็นผู้มีคุณธรรมงดงาม", "เด็ก เยาวชน ประชาชนสืบสานวัฒนธรรมพื้นบ้านล้านนา และทุกภาคส่วนเห็นความสำคัญของวัฒนธรรมท้องถิ่น", "รักษาวัฒนธรรมอันดีงามของชาวล้านนา เกิดความสามัคคี และวัดเป็นศูนย์กลางทางวัฒนธรรม", "ลูกหลานแสดงความกตัญญู ผู้สูงอายุมีขวัญกำลังใจ ประชาชนสามัคคีและอนุรักษ์ประเพณีสงกรานต์", "ลดรายจ่ายค่าอาหารในครัวเรือน มีแหล่งเรียนรู้การปลูกผักทุกหมู่บ้าน และลดความเสี่ยงสารเคมีตกค้างในเลือด", "ผู้เข้าร่วมมีความรู้เพียงพอเริ่มต้นประกอบอาชีพให้เกิดรายได้ หรือเพิ่มประสิทธิภาพอาชีพปัจจุบัน", "สินค้าเกษตรภายในตำบลมีช่องทางการจัดจำหน่ายเพิ่มขึ้นและจำหน่ายได้ในราคาที่สูงขึ้น", "มีปุ๋ยหมักบำรุงไม้ดอกไม้ประดับและปลูกผัก ลดการเผาขยะในช่วงฤดูแล้ง ถนนและพื้นที่สาธารณะสะอาด", "พื้นที่สีเขียวเพิ่มขึ้น สะอาดสวยงาม ประชาชนใช้ประโยชน์เพื่อการพักผ่อนหย่อนใจได้สะดวก", "เทศบาลเมืองดอนแก้วได้สนองพระราชดำริฯ และขับเคลื่อนโครงการตามแผนฐานทรัพยากรท้องถิ่นได้สำเร็จ", "สามารถกำจัดเศษอาหารในตำบลได้เอง และนำหนอนแมลงทหารดำโปรตีนสูงไปส่งเสริมการเลี้ยงสัตว์ในตำบล", "ป้องกันควบคุมไฟป่า ลดค่า PM 2.5 และอัตราหมอกควัน กระตุ้นการท่องเที่ยวและบูรณาการร่วมกับภาคีเครือข่าย", "ประชาชนมีส่วนร่วมคัดแยกขยะอย่างถูกต้องนำขยะไปใช้ประโยชน์ และลดปริมาณขยะมูลฝอยที่ปลายทาง", "กลุ่มเสี่ยงและประชาชนดูแลป้องกันสุขภาพจากฝุ่น PM 2.5 ได้อย่างถูกวิธีและติดตามคุณภาพอากาศได้เอง", "นักเรียน ครู และชุมชนมีแนวคิดที่ดีในการจัดการขยะ เห็นคุณค่านำไปใช้ประโยชน์และเปลี่ยนเป็นเงินได้", "ขยะในเขตเทศบาลได้รับการกำจัดถูกหลักสุขาภิบาล เกิดความสะอาดเรียบร้อย และลดปัญหาขยะตกค้าง", "ลดความสูญเสียในชีวิตและทรัพย์สิน ถนนสัญจรปลอดภัย", "ประชาชนมีความปลอดภัยในชีวิตและทรัพย์สิน", "โรงเรียนในสังกัดเป็นสถานศึกษาปลอดยาเสพติด", "เด็กอายุต่ำกว่า 15 ปี มีทักษะการป้องกันการจมน้ำ", "ผู้เข้าอบรมมีความรู้ด้านอัคคีภัยและดับเพลิงเบื้องต้น", "โรงเรียนมีภูมิทัศน์สวยงามเอื้อต่อการเรียนรู้ รองรับบริการชุมชนได้อย่างมีประสิทธิภาพ และเกิดความร่วมมือกับชุมชน", "นักเรียน ครู และบุคลากรโรงเรียนบ้านดอนแก้วมีระบบสาธารณูปโภคที่สะดวก ปลอดภัย และคุณภาพชีวิตที่ดี", "เด็กและเยาวชนมีความรู้ในการพัฒนาตนเอง มีความเป็นผู้นำ จิตอาสา และมีศักยภาพ", "สมาชิกครอบครัวปรับตัวรับการเปลี่ยนแปลง ลดความขัดแย้ง ใช้เทคโนโลยีอย่างสร้างสรรค์ และเกิดเครือข่ายครอบครัวตัวอย่าง", "ศูนย์พัฒนาครอบครัวบริหารจัดการมีประสิทธิภาพ สมาชิกครอบครัวเข้าถึงความช่วยเหลือและแหล่งเรียนรู้ได้รวดเร็ว", "สตรีดอนแก้วมีบทบาทนำขับเคลื่อนกิจกรรมระดับตำบลและหมู่บ้าน และสร้างแรงบันดาลใจแก่เยาวชนสตรี", "คณะกรรมการสามารถนำความรู้และประสบการณ์ไปพัฒนาการทำงานและดำเนินกิจกรรมของกลุ่มได้", "ผู้เข้าร่วมเป็นแกนนำให้คำปรึกษา ติดตามช่วยเหลือผู้ผ่านการบำบัด และป้องกันการแพร่ระบาดยาเสพติดในชุมชน", "นักเรียนได้รับอาหารกลางวันทุกคน และมีภาวะโภชนาการที่ดีขึ้น", "เด็กทุกคนได้ดื่มนมที่มีคุณภาพครบตามหลักโภชนาการ", "ประชาชนในตำบลดอนแก้วมีสุขภาพร่างกายแข็งแรงและมีความรักความสามัคคี", "เด็กและเยาวชนเข้าร่วมโครงการร้อยละ 80 ในทางสร้างสรรค์", "ผู้เข้าร่วมสามารถนำความรู้ไปขยายต่อให้เกิดการพัฒนาสู่ตำบลดอนแก้วในทุกๆ ด้าน", "ประชาชนมีพื้นที่ทำกิจกรรมเพิ่มเติม", "ประชาชนสามารถใช้เส้นทางสัญจรได้สะดวกมากยิ่งขึ้น", "สามารถแก้ไขปัญหาน้ำท่วมขัง", "ประชาชนสามารถใช้เส้นทางสัญจรได้สะดวกมากยิ่งขึ้น และแก้ไขปัญหาน้ำท่วมขัง", "ประชาชนในพื้นที่มีระบบระบายน้ำที่ดีขึ้น", "ประชาชนมีพื้นที่ทำกิจกรรมร่วมกัน", "สามารถเพิ่มพื้นที่ผิวจราจรให้กว้างขึ้น"], "rows": [[1, 1, 1, 3, "โครงการเฝ้าระวังและพัฒนาคุณภาพน้ำ", 0, "ประปาหมู่บ้านในพื้นที่ตำบลดอนแก้ว", 30000, 30000, 30000, 30000, 30000, 0, 0, []], [2, 1, 2, 3, "โครงการจัดกิจกรรมและพัฒนาลำเหมืองสาต้นน้ำแม่ข่า", 1, "ครัวเรือนที่ติดกับคลองแม่ข่า ภายในพื้นที่ตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 1, 0, []], [3, 1, 3, 4, "โครงการสัตว์ปลอดโรคคนปลอดภัยจากโรคพิษสุนัขบ้า ตามพระปณิธาน ศ.ดร.สมเด็จพระเจ้าน้องนางเธอ เจ้าฟ้าจุฬาภรณวลัยลักษณ์ อัครราชกุมารี กรมพระศรีสวางควัฒน วรขัตติยราชนารี", 2, "1. สำรวจสุนัขและแมวครอบคลุมไม่น้อยกว่าร้อยละ 90  2. ฉีดวัคซีนป้องกันโรคพิษสุนัขบ้าไม่น้อยกว่าร้อยละ 95 ของยอดสำรวจ", 100000, 100000, 100000, 100000, 100000, 2, 0, []], [4, 1, 4, 4, "โครงการทำหมันและจัดสวัสดิภาพสัตว์", 3, "ทำหมันสุนัขและแมวไม่น้อยกว่า 200 ตัวต่อปี", 50000, 50000, 50000, 50000, 50000, 3, 0, []], [5, 1, 5, 4, "โครงการพัฒนาศักยภาพอาสาสมัครดูแลสุขภาพสัตว์", 4, "อาสาสมัครดูแลสุขภาพสัตว์มีความรู้ในการทำงานมากขึ้น", 30000, 30000, 30000, 30000, 30000, 4, 0, []], [6, 1, 6, 4, "โครงการเชื่อมใจสตรีส่งต่อพลังบวก", 5, "1. คณะกรรมการพัฒนาสตรี 2. คณะกรรมการพัฒนาบทบาทสตรี 3. สตรีตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 5, 1, []], [7, 1, 7, 5, "โครงการพัฒนาและเพิ่มทักษะผู้สูงอายุโรงเรียนฮอมสุข ตำบลดอนแก้ว", 6, "ผู้สูงอายุพื้นที่ตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 6, 1, []], [8, 1, 8, 5, "โครงการเสริมพลังผู้สูงอายุก้าวทันโลก", 7, "1. ผู้สูงอายุพื้นที่ตำบลดอนแก้ว 2. อาสาสมัครช่วยสอนผู้สูงอายุ 3. หน่วยงานภาคีเครือข่าย", 50000, 50000, 50000, 50000, 50000, 7, 1, []], [9, 1, 9, 6, "โครงการการจัดเก็บข้อมูลพื้นฐานในการจัดทำแผนพัฒนาด้านเศรษฐกิจ สังคม ขององค์กรปกครองส่วนท้องถิ่น", 8, "จำนวน 10 หมู่บ้าน ในเขตพื้นที่ตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 8, 1, []], [10, 1, 10, 6, "โครงการปรับปรุงภูมิทัศน์ฌาปนสถาน", 9, "ปรับปรุงภูมิทัศน์ฌาปนสถานในพื้นที่ตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 9, 0, []], [11, 2, 1, 7, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณี หล่อเทียนพรรษาและแห่ขบวนเทียนพรรษา", 10, "ประชาชน หมู่ที่ 1", 5000, 5000, 5000, 5000, 5000, 10, 2, [1]], [12, 2, 2, 7, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณี ลอยกระทงและประดิษฐ์กระทงเล็ก", 11, "ประชาชน หมู่ที่ 1", 5000, 5000, 5000, 5000, 5000, 11, 2, [1]], [13, 2, 3, 8, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณี แห่ไม้ค้ำโพธิ์", 12, "ประชาชน หมู่ที่ 1", 5000, 5000, 5000, 5000, 5000, 12, 2, [1]], [14, 2, 4, 8, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (กิจกรรมสืบสานประเพณีปี๋ใหม่เมือง, กิจกรรมหล่อเทียน แห่เทียน) หมู่ 2", 13, "ประชาชนบ้านดอนแก้ว หมู่ 2", 10000, 10000, 10000, 10000, 10000, 13, 3, [2]], [15, 2, 5, 9, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา, ลอยกระทงและประดิษฐ์กระทงเล็ก) หมู่ 3", 14, "ประชาชนบ้านศาลา หมู่ 3", 15000, 15000, 15000, 15000, 15000, 14, 4, [3]], [16, 2, 6, 10, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา, สืบชะตาบูชาบ้าน) หมู่ 4", 14, "ประชาชนบ้านป่าแงะ หมู่ 4", 15000, 15000, 15000, 15000, 15000, 14, 5, [4]], [17, 2, 7, 11, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (แห่ไม้ก้ำและดำหัวผู้สูงอายุ, หล่อเทียน) หมู่ 5", 15, "ประชาชนบ้านพระนอน หมู่ 5", 10000, 10000, 10000, 10000, 10000, 14, 6, [5]], [18, 2, 8, 12, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา, ตักบาตรเพ็ญพุธ) หมู่ 6", 14, "ประชาชนบ้านป่ารวก หมู่ 6", 15000, 15000, 15000, 15000, 15000, 14, 7, [6]], [19, 2, 9, 13, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา) หมู่ 7", 14, "ประชาชนบ้านสันเหมือง หมู่ 7", 10000, 10000, 10000, 10000, 10000, 14, 8, [7]], [20, 2, 10, 14, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา) หมู่ 8", 14, "ประชาชนบ้านชะเยือง หมู่ 8", 10000, 10000, 10000, 10000, 10000, 14, 9, [8]], [21, 2, 11, 15, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา) หมู่ 9", 14, "ประชาชนบ้านสบสา – หนองฟาน หมู่ 9", 10000, 10000, 10000, 10000, 10000, 14, 10, [9]], [22, 2, 12, 16, "โครงการส่งเสริมศิลปะ วัฒนธรรม ประเพณีและภูมิปัญญาท้องถิ่น ประจำปีงบประมาณ 2571 - 2575 (ปี๋ใหม่เมือง, หล่อเทียนและแห่เทียนพรรษา) หมู่ 10", 14, "ประชาชนบ้านพระเจ้านั่งโก๋น หมู่ 10", 10000, 10000, 10000, 10000, 10000, 14, 11, [10]], [23, 2, 13, 16, "โครงการประเพณีสรงน้ำพระธาตุ ประจำปี 2571 – 2575 (วัดดาราภิมุข)", 16, "1. กลุ่มอุบาสก–อุบาสิกา วัดดาราภิมุข 2. กลุ่มประชาชนทั่วไป", 10000, 10000, 10000, 10000, 10000, 15, 12, []], [24, 2, 14, 17, "โครงการวันพระราชชายาเจ้าดารารัศมี ประจำปี 2571 – 2575 (วัดดาราภิมุข)", 17, "1. กลุ่มอุบาสก–อุบาสิกา วัดดาราภิมุข 2. กลุ่มประชาชนทั่วไป", 10000, 10000, 10000, 10000, 10000, 16, 12, []], [25, 2, 15, 17, "โครงการศูนย์ศึกษาพระพุทธศาสนาวันอาทิตย์ วัดดอนแก้ว", 18, "เด็กและเยาวชนหมู่บ้านดอนแก้ว หมู่ที่ 2, บ้านสบสา - หนองฟาน หมู่ที่ 9 และหมู่บ้านข้างเคียงในและนอกตำบลดอนแก้ว", 40000, 40000, 40000, 40000, 40000, 17, 13, [2, 9]], [26, 2, 16, 18, "โครงการศูนย์บริการพัฒนาทักษะอาชีพ ตำบลดอนแก้ว", 19, "ประชาชนในเขตพื้นที่เทศบาลเมืองดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 18, 1, []], [27, 2, 17, 19, "โครงการจัดงานส่งเสริมของดี ตำบลดอนแก้ว", 20, "ประชาชนในเขตพื้นที่เทศบาลเมืองดอนแก้ว", 100000, 100000, 100000, 100000, 100000, 19, 1, []], [28, 2, 18, 20, "โครงการส่งเสริมและพัฒนาตลาดสินค้าชุมชน สินค้าอาหารปลอดภัย ตำบลดอนแก้ว", 21, "ประชาชนเขตพื้นที่ตำบลดอนแก้ว", 100000, 100000, 100000, 100000, 100000, 20, 1, []], [29, 2, 19, 20, "โครงการศูนย์ศึกษาพุทธศาสนาแผนกธรรม-บาลี, อภิธรรม", 22, "พระภิกษุ สามเณรวัดโสภณารามและวัดใกล้เคียง และอุบาสก อุบาสิกา ที่ต้องการศึกษาพระอภิธรรม", 10000, 10000, 10000, 10000, 10000, 21, 14, []], [30, 2, 20, 21, "โครงการประเพณีสรงน้ำพระธาตุ ประจำปี 2571 – 2575 (วัดสันเหมืองประชาราม)", 16, "1. อุบาสก อุบาสิกา วัดสันเหมืองประชาราม 2. ประชาชนทั่วไป", 10000, 10000, 10000, 10000, 10000, 22, 15, []], [31, 2, 21, 21, "โครงการประเพณีสรงน้ำพระนอน - พระธาตุ ประจำปี 2571 – 2575", 23, "พุทธศาสนิกชนที่มาร่วมงาน", 30000, 30000, 30000, 30000, 30000, 23, 16, []], [32, 2, 22, 22, "โครงการประเพณีตักบาตรเพ็ญพุธ ประจำปี 2571 - 2575", 24, "พุทธศาสนิกชนที่มาร่วมงาน", 10000, 10000, 10000, 10000, 10000, 23, 16, []], [33, 2, 23, 22, "โครงการส่งเสริมศิลปะ วัฒนธรรมประเพณี และภูมิปัญญาท้องถิ่น ประจำปี 2571 – 2575 (ชมรมอนุรักษ์ศิลปวัฒนธรรมฯ)", 25, "เด็ก เยาวชน และประชาชนที่สนใจ", 30000, 30000, 30000, 30000, 30000, 24, 17, []], [34, 2, 24, 23, "โครงการฝึกอบรมทักษะด้านการตลาดด้วย AI ประจำปีงบประมาณ 2571 – 2575", 26, "สมาชิกชมรมศิลปวัฒนธรรมและหัตถกรรมเมืองดอนแก้ว และประชาชนที่สนใจ", 30000, 30000, 30000, 30000, 30000, 25, 18, []], [35, 2, 25, 23, "โครงงานฝึกอาชีพการจัดทำโคมไฟ, ช่อตุง, ช่อดอกไม้ไหวล้านนา ประจำปีงบประมาณ 2571 – 2575", 27, "สมาชิกชมรมศิลปวัฒนธรรมและหัตถกรรมเมืองดอนแก้ว และประชาชนทั่วไป", 30000, 30000, 30000, 30000, 30000, 26, 18, []], [36, 2, 26, 24, "โครงการส่งเสริมและเรียนรู้ศิลปะด้านดนตรีพื้นเมือง ประจำปีงบประมาณ 2571 - 2575", 27, "สมาชิกชมรมศิลปวัฒนธรรมและหัตถกรรมเมืองดอนแก้ว และประชาชนทั่วไป", 20000, 20000, 20000, 20000, 20000, 27, 18, []], [37, 2, 27, 25, "โครงการส่งเสริมและเรียนรู้การแสดงพื้นบ้าน ประจำปีงบประมาณ 2571 – 2575", 27, "สมาชิกชมรมศิลปวัฒนธรรมและหัตถกรรมเมืองดอนแก้ว และประชาชนทั่วไป", 20000, 20000, 20000, 20000, 20000, 28, 18, []], [38, 2, 28, 26, "โครงการส่งเสริมสนับสนุนการจัดงานมหกรรมไม้ดอกไม้ประดับ อำเภอแม่ริม ปีงบประมาณ พ.ศ. 2571 – 2575", 28, "ความประทับใจของนักท่องเที่ยวชาวไทยและชาวต่างประเทศ", 45000, 45000, 45000, 45000, 45000, 29, 19, []], [39, 2, 29, 27, "โครงการส่งเสริมพระพุทธศาสนาและวัฒนธรรมประเพณีอำเภอแม่ริม ปีงบประมาณ พ.ศ. 2571 – 2575", 29, "ประชาชนและพุทธศาสนิกชน", 10000, 10000, 10000, 10000, 10000, 30, 19, []], [40, 2, 30, 28, "โครงการส่งเสริมเทิดทูนสถาบันพระมหากษัตริย์ อำเภอแม่ริม ปีงบประมาณ 2571 – 2575", 30, "ภาครัฐและภาคประชาชน", 20000, 20000, 20000, 20000, 20000, 31, 19, []], [41, 2, 31, 29, "โครงการประเพณีสระเกล้าดำหัวเนื่องในเทศกาลปี๋ใหม่เมือง", 31, "ผู้สูงอายุ และประชาชนตำบลดอนแก้ว", 80000, 80000, 80000, 80000, 80000, 32, 20, []], [42, 2, 32, 29, "โครงการสืบสานภูมิปัญญาท้องถิ่น : การหล่อเทียนพรรษา", 32, "ประชาชนตำบลดอนแก้ว", 10000, 10000, 10000, 10000, 10000, 33, 20, []], [43, 2, 33, 30, "โครงการสืบสานภูมิปัญญาท้องถิ่น : ประเพณีแห่พรรษา", 32, "ประชาชนตำบลดอนแก้ว", 15000, 15000, 15000, 15000, 15000, 33, 20, []], [44, 2, 34, 30, "โครงการงานประเพณีลอยกระทงตำบลดอนแก้ว", 33, "ประชาชนตำบลดอนแก้ว", 75000, 75000, 75000, 75000, 75000, 34, 20, []], [45, 2, 35, 31, "โครงการส่งเสริมภูมิปัญญาการประกอบอาหารพื้นเมือง", 34, "ประชาชนตำบลดอนแก้ว", 35000, 35000, 35000, 35000, 35000, 35, 21, []], [46, 2, 36, 31, "โครงการวันพระราชชายาเจ้าดารารัศมี (สภาวัฒนธรรมตำบลดอนแก้ว)", 35, "ประชาชนตำบลดอนแก้ว", 10000, 10000, 10000, 10000, 10000, 36, 21, []], [47, 2, 37, 32, "โครงการทำบุญตักบาตรส่งท้ายปีเก่าต้อนรับปีใหม่", 36, "ประชาชนตำบลดอนแก้ว", 15000, 15000, 15000, 15000, 15000, 37, 21, []], [48, 2, 38, 32, "โครงการหล่อผางผะตี้ดพันดวง ฮักษาเมืองดอนแก้ว", 37, "ประชาชนทั่วไป อุบาสก–อุบาสิกา วัดปิยาราม", 20000, 20000, 20000, 20000, 20000, 38, 22, []], [49, 2, 39, 33, "โครงการประเพณีสรงน้ำธาตุปิยธรรมเจดีย์ ประจำปี 2570 – 2575", 16, "ประชาชนทั่วไป อุบาสก–อุบาสิกา วัดปิยาราม", 20000, 20000, 20000, 20000, 20000, 39, 22, []], [50, 2, 40, 33, "โครงการสืบสานประเพณีสงกรานต์และรดน้ำดำหัวผู้สูงอายุ ประจำปี 2570 - 2575", 38, "ผู้สูงอายุ เด็ก เยาวชน และประชาชน", 20000, 20000, 20000, 20000, 20000, 40, 22, []], [51, 3, 1, 35, "โครงการเกษตรเขตเมือง", 39, "1. ครัวเรือนต้นแบบและขยายผลอย่างน้อยหมู่บ้านละ 1 ครัวเรือน 2. พื้นที่สาธิตปลูกผักในพื้นที่จำกัดไม่น้อยกว่าเขตละ 1 แห่ง", 50000, 50000, 50000, 50000, 50000, 41, 23, []], [52, 3, 2, 35, "โครงการฝึกอบรม สนับสนุน ส่งเสริมอาชีพเกษตรกรรม", 40, "ประชาชนอย่างน้อย 20 คน มีความรู้ในการประกอบอาชีพเกษตรกรรมที่ฝึกอบรม", 30000, 30000, 30000, 30000, 30000, 42, 23, []], [53, 3, 3, 35, "โครงการยกระดับมาตรฐานการผลิตทางเกษตรกรรม", 41, "เกษตรกรหรือผู้ผลิตสินค้าเกษตรจำหน่าย ไม่น้อยกว่า 10 คน เข้าร่วมโครงการ", 10000, 10000, 10000, 10000, 10000, 43, 23, []], [54, 3, 4, 36, "โครงการผลิตปุ๋ยหมักจากขยะอินทรีย์และเศษใบไม้", 42, "ผลิตปุ๋ยหมักจากขยะอินทรีย์และเศษใบไม้ได้ไม่น้อยกว่า 600 กิโลกรัม/ปี", 50000, 50000, 50000, 50000, 50000, 44, 23, []], [55, 3, 5, 36, "โครงการปลูกต้นไม้เพื่อเพิ่มพื้นที่สีเขียว และปรับปรุงภูมิทัศน์พื้นที่สาธารณะภายในตำบลดอนแก้ว", 43, "1. ปลูกต้นไม้ไม่น้อยกว่า 30 ต้น/ปี 2. ปรับปรุงภูมิทัศน์พื้นที่สาธารณะ/สีเขียวรวมไม่น้อยกว่า 1 ไร่", 30000, 30000, 30000, 30000, 30000, 45, 23, []], [56, 3, 6, 37, "โครงการอนุรักษ์พันธุกรรมพืชอันเนื่องมาจากพระราชดำริสมเด็จพระเทพรัตนราชสุดาฯ สยามบรมราชกุมารี (อพ.สธ.)", 44, "ดำเนินงานได้ตามที่กำหนดไว้ในแผนดำเนินงานฐานทรัพยากรท้องถิ่นตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 46, 23, []], [57, 3, 7, 37, "โครงการเลี้ยงหนอนแมลงทหารดำ (BSF) เพื่อกำจัดขยะอินทรีย์", 45, "เศษอาหารภายในตำบลถูกกำจัดได้ไม่น้อยกว่า 1 ส่วน/วัน จากปริมาณขยะเศษอาหารทั้งหมด 4 ส่วน", 20000, 20000, 20000, 20000, 20000, 47, 23, []], [58, 3, 8, 38, "โครงการแก้ไขปัญหาหมอกควันและไฟป่า", 46, "ประชาชน ข้าราชการ พนักงานจ้าง กำนัน ผู้ใหญ่บ้าน สมาชิกสภาเทศบาล และ อปพร. ตำบลดอนแก้ว", 55000, 55000, 55000, 55000, 55000, 48, 24, []], [59, 3, 9, 39, "โครงการรณรงค์ส่งเสริมการคัดแยกขยะ", 47, "ครัวเรือนในพื้นที่ตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 49, 0, []], [60, 3, 10, 39, "โครงการรณรงค์ป้องกันผลกระทบต่อสุขภาพจากฝุ่นละอองขนาดไม่เกิน 2.5 ไมครอน (PM 2.5)", 48, "ประชาชนในพื้นที่ตำบลดอนแก้ว", 30000, 30000, 30000, 30000, 30000, 50, 0, []], [61, 3, 11, 40, "โครงการคัดแยกขยะเพื่อโรงเรียนสะอาดปราศจากโรคภัย", 49, "1. นักเรียน ครู และบุคลากรโรงเรียนบ้านพระนอน 2. ประชาชนในชุมชนพระนอน", 10000, 10000, 10000, 10000, 10000, 51, 25, []], [62, 3, 12, 41, "โครงการจ้างเหมาบริการเก็บ ขน และกำจัดขยะในเขตพื้นที่เทศบาลเมืองดอนแก้ว", 50, "ครัวเรือนในพื้นที่ตำบลดอนแก้ว", 10000000, 10000000, 10000000, 10000000, 10000000, 52, 0, []], [63, 4, 1, 42, "โครงการจัดตั้งจุดบริการประชาชนช่วงเทศกาล", 51, "สามารถบริการนักท่องเที่ยวและลดอุบัติเหตุให้แก่นักท่องเที่ยวได้", 5000, 5000, 5000, 5000, 5000, 53, 24, []], [64, 4, 2, 42, "โครงการซ้อมแผนป้องกันและบรรเทาสาธารณภัย", 52, "สามารถปฏิบัติงานได้อย่างมีประสิทธิภาพเมื่อเกิดสาธารณภัย", 10000, 10000, 10000, 10000, 10000, 54, 24, []], [65, 4, 3, 42, "โครงการป้องกันยาเสพติดในสถานศึกษา (รั้วโรงเรียน)", 53, "นักเรียนโรงเรียนในสังกัด", 5000, 5000, 5000, 5000, 5000, 55, 24, []], [66, 4, 4, 42, "โครงการเสริมสร้างทักษะการป้องกันการจมน้ำในเด็กอายุต่ำกว่า 15 ปี", 54, "นักเรียนในตำบลดอนแก้ว", 10000, 10000, 10000, 10000, 10000, 56, 24, []], [67, 4, 5, 42, "โครงการให้ความรู้ด้านอัคคีภัยและดับเพลิงเบื้องต้นให้กับประชาชน", 55, "ประชาชนในตำบลดอนแก้ว", 20000, 20000, 20000, 20000, 20000, 57, 24, []], [68, 4, 6, 43, "โครงการพัฒนาภูมิทัศน์โรงเรียนบ้านดอนแก้วเพื่อรองรับให้บริการด้านชุมชน", 56, "นักเรียน ครู บุคลากร และประชาชนในชุมชนได้รับประโยชน์จากการใช้พื้นที่และบริการภายในโรงเรียน ร้อยละ 80", 3000000, 3000000, 3000000, 3000000, 3000000, 58, 26, []], [69, 4, 7, 44, "โครงการค่าใช้จ่ายสาธารณูปโภคโรงเรียน และค่าธรรมเนียมการทำธุรกรรมทางการเงิน", 57, "นักเรียน ครู และบุคลากรในโรงเรียนบ้านดอนแก้ว ได้มีระบบสาธารณูปโภคที่อำนวยความสะดวก ร้อยละ 100", 300000, 400000, 500000, 600000, 700000, 59, 26, []], [70, 4, 8, 44, "โครงการพัฒนาศักยภาพและเพิ่มทักษะเด็กและเยาวชนตำบลดอนแก้ว", 58, "1. สภาเด็กและเยาวชนตำบลดอนแก้ว 2. เด็กและเยาวชนเขตพื้นที่ตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 60, 1, []], [71, 4, 9, 45, "โครงการพัฒนาทักษะชีวิตครอบครัวยุคใหม่", 59, "1. สมาชิกครอบครัวในตำบลดอนแก้ว 2 รุ่นขึ้นไป 2. ผู้นำชุมชนและอาสาสมัคร", 50000, 50000, 50000, 50000, 50000, 61, 1, []], [72, 4, 10, 45, "โครงการพัฒนาศักยภาพศูนย์พัฒนาครอบครัวในชุมชนตำบลดอนแก้ว", 60, "1. คณะทำงานศูนย์พัฒนาครอบครัว 2. ผู้นำชุมชนและอาสาสมัคร", 50000, 50000, 50000, 50000, 50000, 62, 1, []], [73, 4, 11, 46, "โครงการจัดงานรวมพลังสตรีดอนแก้วสร้างสรรค์สังคม", 61, "1. คณะกรรมการพัฒนาสตรี 2. คณะกรรมการพัฒนาบทบาทสตรี 3. สตรีตำบลดอนแก้ว", 50000, 50000, 50000, 50000, 50000, 63, 1, []], [74, 4, 12, 46, "โครงการพัฒนาศักยภาพสตรีตำบลดอนแก้ว", 62, "1. คณะกรรมการพัฒนาสตรี 2. คณะกรรมการพัฒนาบทบาทสตรี 3. สตรีตำบลดอนแก้ว", 50000, 200000, 50000, 200000, 50000, 64, 1, []], [75, 4, 13, 47, "โครงการเพิ่มศักยภาพในการป้องกันและแก้ไขปัญหายาเสพติด ศูนย์อำนวยการป้องกันและปราบปรามยาเสพติดอำเภอแม่ริม ปีงบประมาณ พ.ศ. 2571 - 2575", 63, "ประชาชนสามารถตระหนักถึงโทษและผลเสียของยาเสพติด และเกิดผลอย่างรูปธรรม", 20000, 20000, 20000, 20000, 20000, 65, 19, []], [76, 4, 14, 48, "โครงการอาหารกลางวัน โรงเรียนบ้านพระนอน", 64, "จัดสรรสำหรับเด็กอนุบาล และเด็กประถมศึกษาปีที่ 1-6", 1000000, 1000000, 1000000, 1000000, 1000000, 66, 20, []], [77, 4, 15, 48, "ค่าวัสดุงานบ้านงานครัว อาหารเสริม (นม)", 65, "ศูนย์พัฒนาเด็กเล็กและสถานศึกษาในเขตพื้นที่ตำบลดอนแก้ว", 5350000, 5350000, 5350000, 5350000, 5350000, 67, 20, []], [78, 4, 16, 48, "โครงการแข่งขันกีฬาต้านยาเสพติด", 66, "ประชาชนในตำบลดอนแก้ว ไม่น้อยกว่า 300 คน", 150000, 150000, 150000, 150000, 150000, 68, 20, []], [79, 4, 17, 48, "โครงการจัดงานวันเด็กแห่งชาติ", 67, "เด็กและเยาวชนในตำบลดอนแก้ว", 60000, 60000, 60000, 60000, 60000, 69, 20, []], [80, 4, 18, 48, "โครงการพัฒนาศักยภาพและความสามารถให้กับสมาชิกสภาท้องถิ่น และผู้นำท้องที่ตำบลดอนแก้ว", 68, "สมาชิกสภาท้องถิ่น และผู้นำท้องที่ตำบลดอนแก้ว", 200000, 200000, 200000, 200000, 200000, 70, 27, []], [81, 5, 1, 49, "โครงการต่อเติมอาคารอเนกประสงค์ หมู่ที่ 1 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 1)", 69, "ขนาดอาคาร กว้าง 9.00 ม. ยาว 20.00 ม. เนื้อที่อาคาร 180 ตร.ม.", 689000, 0, 0, 0, 0, 71, 28, [1]], [82, 5, 2, 49, "โครงการก่อสร้างถนน ค.ส.ล. ทางเข้าศาลเจ้าบ้านบ่อปุ๊ ซอย 2 หมู่ที่ 1 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 1)", 70, "ถนน ค.ส.ล. กว้าง 3.50 ม. ยาว 31.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 108.50 ตร.ม.)", 0, 84000, 0, 0, 0, 72, 28, [1]], [83, 5, 3, 49, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 12 หมู่ที่ 1 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 1)", 70, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 10.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 680.00 ตร.ม.) พร้อมไหล่ทางลูกรังกว้างข้างละ 0.30 ม.", 0, 462000, 0, 0, 0, 72, 28, [1]], [84, 5, 4, 50, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) คลองซอย 13 ฝั่งซ้าย หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต ช่วงที่ 1 กว้าง 5.00 ม. ยาว 255.00 ม. (1,275 ตร.ม.) ช่วงที่ 2 กว้าง 5.00 ม. ยาว 390.00 ม. (1,950 ตร.ม.) หนา 0.05 ม.", 2143000, 0, 0, 0, 0, 72, 28, [2]], [85, 5, 5, 50, "โครงการก่อสร้างถนน ค.ส.ล. บ้านมั่นคง ซอย 1/1 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 70, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 40.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 160.00 ตร.ม.)", 0, 112000, 0, 0, 0, 72, 28, [2]], [86, 5, 6, 50, "โครงการก่อสร้างถนน ค.ส.ล. บ้านมั่นคง ซอย 1/2 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 70, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 40.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 160.00 ตร.ม.)", 0, 109000, 0, 0, 0, 72, 28, [2]], [87, 5, 7, 51, "โครงการก่อสร้างถนน ค.ส.ล. บ้านมั่นคง ซอย 4 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 70, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 64.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 258.00 ตร.ม.)", 0, 175000, 0, 0, 0, 72, 28, [2]], [88, 5, 8, 51, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 4 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 70, "ถนน ค.ส.ล. 3 ช่วง หนา 0.15 ม. (204.60 + 128.00 + 107.50 ตร.ม.)", 0, 0, 229000, 0, 0, 72, 28, [2]], [89, 5, 9, 52, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 19 ถึงศาลเจ้า หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 70, "ถนน ค.ส.ล. 3 ช่วง หนา 0.15 ม. (136.50 + 75.00 + 22.50 ตร.ม.)", 0, 0, 159000, 0, 0, 72, 28, [2]], [90, 5, 10, 52, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 7 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 102.00 ม.", 0, 0, 281000, 0, 0, 73, 28, [2]], [91, 5, 11, 53, "โครงการก่อสร้างถนน ค.ส.ล. และรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 8 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 72, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 54.00 ม. หนา 0.15 ม. (219.24 ตร.ม.) และรางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 37.00 ม.", 0, 0, 300001, 0, 0, 74, 28, [2]], [92, 5, 12, 53, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด บ้านเพชรริมปิง ซอย 52 หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.50 ม. ลึก 0.50 ม. ยาว 270.00 ม.", 0, 0, 0, 1110000, 0, 73, 28, [2]], [93, 5, 13, 53, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. ลำเหมืองสาธารณประโยชน์ ตั้งแต่บ้านเลขที่ 51/1 ถึงบ้านมั่นคง หมู่ที่ 2 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 2)", 73, "รางระบายน้ำ รูปตัวยู กว้าง 1.20 ม. ลึก 1.20 ม. ยาว 160.00 ม.", 0, 0, 0, 0, 1058000, 75, 28, [2]], [94, 5, 14, 53, "โครงการก่อสร้างโดมกิจกรรมหมู่บ้านศาลา (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 69, "โดมกิจกรรม กว้าง 7.00 ม. ยาว 15.00 ม. (พื้นที่ใช้สอย 105.00 ตร.ม.)", 700000, 0, 0, 0, 0, 76, 28, [3]], [95, 5, 15, 54, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 7 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 229.00 ม.", 0, 637000, 0, 0, 0, 73, 28, [3]], [96, 5, 16, 54, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 17 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 44.00 ม.", 0, 0, 124000, 0, 0, 73, 28, [3]], [97, 5, 17, 54, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 20 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 70, "ถนน ค.ส.ล. กว้าง 3.00 ม. ยาว 36.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 108.00 ตร.ม.)", 0, 0, 100000, 0, 0, 72, 28, [3]], [98, 5, 18, 54, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ตั้งแต่บ้านเลขที่ 49/3 ถึงบ้านเลขที่ 38/2 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 35.00 ม.", 0, 0, 0, 98000, 0, 73, 28, [3]], [99, 5, 19, 55, "โครงการก่อสร้างถนน ค.ส.ล. และรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด บริเวณบ้านเลขที่ 172 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 72, "ถนน ค.ส.ล. กว้าง 2.50 ม. ยาว 23.00 ม. หนา 0.15 ม. (57.50 ตร.ม.) และรางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 23.00 ม.", 0, 0, 0, 102000, 0, 74, 28, [3]], [100, 5, 20, 55, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 9 บริเวณบ้านเลขที่ 181 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 3)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 76.00 ม.", 0, 0, 0, 0, 259000, 73, 28, [3]], [101, 5, 21, 55, "โครงการปรับปรุงฝารางระบายน้ำ ซอย 5 หมู่ที่ 4 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 4)", 74, "ขนาดกว้าง 0.70 - 0.90 ม. ยาว 174.00 ม.", 310000, 0, 0, 0, 0, 77, 28, [4]], [102, 5, 22, 55, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 5 หมู่ที่ 4 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 4)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 3.50 ม. ยาว 174.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 609.00 ตร.ม.)", 364000, 0, 0, 0, 0, 72, 28, [4]], [103, 5, 23, 56, "โครงการก่อสร้างถนน ค.ส.ล. พร้อมวางท่อระบายน้ำ ค.ส.ล. บริเวณบ้านเลขที่ 355 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 72, "ถนน ค.ส.ล. กว้าง 3.50 ม. ยาว 54.00 ม. หนา 0.15 ม. (189.00 ตร.ม.) และวางท่อระบายน้ำ ค.ส.ล. พร้อมบ่อพัก ศก. 0.40 ม. ยาว 54.00 ม.", 205000, 0, 0, 0, 0, 74, 28, [5]], [104, 5, 24, 56, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 11/1 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 70, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 100.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 400.00 ตร.ม.)", 254000, 0, 0, 0, 0, 72, 28, [5]], [105, 5, 25, 56, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 22/2 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 70, "ถนน ค.ส.ล. กว้าง 3.00 ม. ยาว 84.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 252.00 ตร.ม.)", 0, 173000, 0, 0, 0, 72, 28, [5]], [106, 5, 26, 57, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 28 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 4.00 ม. ยาว 128.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 512.00 ตร.ม.)", 0, 307000, 0, 0, 0, 72, 28, [5]], [107, 5, 27, 57, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 11 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 4.00 ม. ยาว 286.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 1,144.00 ตร.ม.)", 0, 0, 708000, 0, 0, 72, 28, [5]], [108, 5, 28, 57, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 3/1 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 4.00 ม. ยาว 62.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 248.00 ตร.ม.)", 0, 0, 0, 149000, 0, 72, 28, [5]], [109, 5, 29, 58, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 2 ตั้งแต่ปากซอย 2 ถึงบ้านเลขที่ 323/6 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 4.00 ม. ยาว 36.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 144.00 ตร.ม.)", 0, 0, 0, 86000, 0, 72, 28, [5]], [110, 5, 30, 58, "โครงการปรับปรุงรางระบายน้ำเพื่อเพิ่มพื้นที่ผิวจราจร ซอย 20 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 5)", 74, "ขนาดกว้าง 0.60 ม. ยาว 152.00 ม.", 0, 0, 0, 186000, 0, 77, 28, [5]], [111, 5, 31, 58, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 2 หมู่ 6 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 6)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 30.00 ม.", 83000, 0, 0, 0, 0, 73, 28, [6]], [112, 5, 32, 58, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. ลำเหมืองสาธารณประโยชน์ บริเวณซอย 9 หมู่ที่ 6 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 6)", 73, "รางระบายน้ำ รูปตัวยู กว้าง 1.00 ม. ลึก 1.00 ม. ยาว 85.00 ม.", 461000, 0, 0, 0, 0, 75, 28, [6]], [113, 5, 33, 59, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. ลำเหมืองสาธารณประโยชน์ บริเวณหลังบ้านเลขที่... (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 6)", 73, "รางระบายน้ำ รูปตัวยู กว้าง 1.00 ม. ลึก 0.70 ม. ยาว 60.00 ม.", 0, 257000, 0, 0, 0, 75, 28, [6]], [114, 5, 34, 59, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 4 หมู่ที่ 7 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 7)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 3.00 ม. ยาว 353.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 1,059.00 ตร.ม.)", 635000, 0, 0, 0, 0, 72, 28, [7]], [115, 5, 35, 59, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 8 หมู่ที่ 7 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 7)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 3.00 ม. ยาว 232.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 696.00 ตร.ม.)", 0, 417000, 0, 0, 0, 72, 28, [7]], [116, 5, 36, 60, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 9 หมู่ที่ 7 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 7)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้างเฉลี่ย 2.80 ม. ยาว 85.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 238.00 ตร.ม.)", 0, 143000, 0, 0, 0, 72, 28, [7]], [117, 5, 37, 60, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 16 หมู่ที่ 7 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 7)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 53.00 ม.", 0, 148000, 0, 0, 0, 73, 28, [7]], [118, 5, 38, 60, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 7 หมู่ที่ 7 - ซอย 7 หมู่ที่ 3 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 7)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 4.00 ม. ยาว 557.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 2,228.00 ตร.ม.)", 0, 0, 1480000, 0, 0, 72, 28, [3, 7]], [119, 5, 39, 61, "โครงการเสริมผิวถนนด้วยแอสฟัลท์ติกคอนกรีต (Overlay) ซอย 2 หมู่ที่ 8 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 8)", 70, "ผิวถนนแอสฟัลท์ติกคอนกรีต กว้าง 4.00 ม. ยาว 557.00 ม. หนา 0.05 ม. (ไม่น้อยกว่า 2,228.00 ตร.ม.)", 1310000, 0, 0, 0, 0, 72, 28, [8]], [120, 5, 40, 61, "โครงการขยายไหล่ทาง ค.ส.ล. และปรับปรุงฝารางระบายน้ำถนนสายหลักข้างโรงเรียนบ้านพระนอน หมู่ที่ 8 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 8)", 75, "ขยายไหล่ทางกว้าง 0.50 ม. ยาว 219.00 ม. หนา 0.15 ม. (144.50 ตร.ม.) และปรับปรุงฝารางระบายน้ำกว้าง 0.50 ม. ยาว 289.00 ม.", 0, 480000, 0, 0, 0, 72, 28, [8]], [121, 5, 41, 61, "โครงการก่อสร้างถนน ค.ส.ล. ซอย 23 หมู่ที่ 8 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 8)", 70, "ถนน ค.ส.ล. กว้าง 4.00 ม. ยาว 78.00 ม. หนา 0.15 ม. (ไม่น้อยกว่า 312.00 ตร.ม.)", 0, 0, 214000, 0, 0, 72, 28, [8]], [122, 5, 42, 61, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 29/1 หมู่ที่ 5 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 8)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 37.00 ม.", 0, 0, 115000, 0, 0, 73, 28, [5, 8]], [123, 5, 43, 62, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 11 หมู่ที่ 9 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 9)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 130.00 ม.", 378000, 0, 0, 0, 0, 73, 28, [9]], [124, 5, 44, 62, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. หมู่บ้านพลภูมิ บริเวณบ้านเลขที่ 128/54 ถึงบ้านเลขที่ 128/57 หมู่ที่ 9 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 9)", 73, "รางระบายน้ำรูปตัวยู กว้าง 1.00 ม. ลึก 1.00 ม. ยาว 188.00 ม.", 0, 1029000, 0, 0, 0, 75, 28, [9]], [125, 5, 45, 62, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ตั้งแต่บ้านเลขที่ 81/3 ถึงบ้านเลขที่ 118/1 หมู่ที่ 10 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 10)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.30 ม. ยาว 80.00 ม.", 222000, 0, 0, 0, 0, 73, 28, [10]], [126, 5, 46, 62, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. พร้อมฝาปิด ซอย 1 โชคทวี หมู่ที่ 10 (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 10)", 71, "รางระบายน้ำ ค.ส.ล. กว้าง 0.30 ม. ลึก 0.40 ม. ยาว 150.00 ม.", 0, 470000, 0, 0, 0, 73, 28, [10]], [127, 5, 47, 63, "โครงการก่อสร้างรางระบายน้ำ ค.ส.ล. เชื่อมระหว่างหมู่ที่ 7 กับหมู่ที่ 10 (ข้างวัดสันเหมือง) (ที่มา: แผนพัฒนาหมู่บ้าน หมู่ที่ 10)", 73, "รางระบายน้ำ รูปตัวยู กว้าง 1.00 ม. ลึก 1.00 ม. ยาว 88.00 ม.", 0, 0, 0, 0, 469000, 75, 28, [7, 10]]]}</script>
+  <script>
+    (function () {
+      const rawData = JSON.parse(document.getElementById('app-data').textContent);
+      const DATA = Array.isArray(rawData) ? rawData : [];
+
+      const state = {
+        query: '',
+        fy: 'all',
+        category: 'all',
+        moo: 'all',
+        status: 'all',
+        sortKey: 'fiscal_year',
+        sortDir: 'asc',
+        selectedId: null
+      };
+
+      const elSearch = document.getElementById('search-input');
+      const elSearchClear = document.getElementById('search-clear');
+      const elCategory = document.getElementById('filter-category');
+      const elMoo = document.getElementById('filter-moo');
+      const elStatus = document.getElementById('filter-status');
+      const elReset = document.getElementById('reset-filters');
+      const elEmptyReset = document.getElementById('empty-reset-btn');
+      const elResultMeta = document.getElementById('result-meta');
+      const elTbody = document.getElementById('table-body');
+      const elTfoot = document.getElementById('table-foot');
+      const elEmpty = document.getElementById('empty-state');
+      const elTable = document.getElementById('projects-table');
+      const segButtons = Array.from(document.querySelectorAll('#view-budget .seg-btn'));
+      const sortHeaders = Array.from(document.querySelectorAll('#projects-table thead th.sortable'));
+
+      const elDrawer = document.getElementById('detail-drawer');
+      const elBackdrop = document.getElementById('drawer-backdrop');
+      const elDrawerClose = document.getElementById('drawer-close');
+      const elDrawerBadges = document.getElementById('drawer-badges');
+      const elDrawerTitle = document.getElementById('drawer-project-title');
+      const elDrawerBody = document.getElementById('drawer-body');
+
+      const fmtMoney = (n) => Number(n || 0).toLocaleString('th-TH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      const fmtInt = (n) => Number(n || 0).toLocaleString('th-TH');
+
+      const escapeHtml = (str) => String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      function highlightText(text, query) {
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(`(${escapedQ})`, 'gi');
+        return safe.replace(re, '<mark>$1</mark>');
+      }
+
+      function statusClass(status) {
+        if (status === 'เบิกจ่ายแล้ว') return 'st-disbursed';
+        if (status === 'ผูกพันแล้ว') return 'st-encumbered';
+        if (status === 'โอนลดทั้งจำนวน') return 'st-reduced';
+        return 'st-remaining';
+      }
+
+      function populateFilterOptions() {
+        const categories = Array.from(new Set(DATA.map((d) => d.category)));
+        categories.forEach((cat) => {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          elCategory.appendChild(opt);
+        });
+
+        const mooSet = new Set();
+        let hasNoMoo = false;
+        DATA.forEach((d) => {
+          if (Array.isArray(d.moos) && d.moos.length > 0) {
+            d.moos.forEach((m) => mooSet.add(m));
+          } else {
+            hasNoMoo = true;
+          }
+        });
+        Array.from(mooSet).sort((a, b) => a - b).forEach((m) => {
+          const opt = document.createElement('option');
+          opt.value = String(m);
+          opt.textContent = `หมู่ที่ ${m}`;
+          elMoo.appendChild(opt);
+        });
+        if (hasNoMoo) {
+          const opt = document.createElement('option');
+          opt.value = 'none';
+          opt.textContent = 'ไม่ระบุหมู่ (อาคาร/ค่า K)';
+          elMoo.appendChild(opt);
+        }
+      }
+
+      function getFiltered() {
+        const q = state.query.trim().toLowerCase();
+        const filtered = DATA.filter((item) => {
+          if (state.fy !== 'all' && item.fiscal_year !== state.fy) return false;
+          if (state.category !== 'all' && item.category !== state.category) return false;
+          if (state.status !== 'all' && item.status !== state.status) return false;
+          if (state.moo !== 'all') {
+            if (state.moo === 'none') {
+              if (item.moos && item.moos.length > 0) return false;
+            } else {
+              const targetMoo = Number(state.moo);
+              if (!item.moos || !item.moos.includes(targetMoo)) return false;
+            }
+          }
+          if (q) {
+            const hay = [
+              item.project,
+              item.code,
+              item.category,
+              item.moo_label,
+              item.fiscal_year,
+              item.status
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => {
+          const va = a[state.sortKey];
+          const vb = b[state.sortKey];
+          if (typeof va === 'number' && typeof vb === 'number') {
+            return (va - vb) * dir || (a.id - b.id);
+          }
+          const cmp = String(va).localeCompare(String(vb), 'th');
+          return cmp !== 0 ? cmp * dir : (a.id - b.id);
+        });
+
+        return filtered;
+      }
+
+      function renderSummary(rows) {
+        let approved = 0, transferIn = 0, transferOut = 0, encumbered = 0, disbursed = 0, remaining = 0;
+        rows.forEach((r) => {
+          approved += r.approved;
+          transferIn += r.transfer_in;
+          transferOut += r.transfer_out;
+          encumbered += r.encumbered;
+          disbursed += r.disbursed;
+          remaining += r.remaining;
+        });
+        const net = approved + transferIn - transferOut;
+        const pct = (val) => net > 0 ? ((val / net) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('kpi-count').textContent = fmtInt(rows.length);
+        document.getElementById('kpi-count-sub').textContent = `จากทั้งหมด ${fmtInt(DATA.length)} รายการ`;
+        document.getElementById('kpi-approved').textContent = fmtMoney(approved);
+        document.getElementById('kpi-transfer-sub').textContent = `โอนเพิ่ม ${fmtMoney(transferIn)} / โอนลด ${fmtMoney(transferOut)}`;
+        document.getElementById('kpi-encumbered').textContent = fmtMoney(encumbered);
+        document.getElementById('kpi-encumbered-pct').textContent = `${pct(encumbered)}% ของงบสุทธิ`;
+        document.getElementById('kpi-disbursed').textContent = fmtMoney(disbursed);
+        document.getElementById('kpi-disbursed-pct').textContent = `${pct(disbursed)}% ของงบสุทธิ`;
+        document.getElementById('kpi-remaining').textContent = fmtMoney(remaining);
+        document.getElementById('kpi-remaining-pct').textContent = `${pct(remaining)}% ของงบสุทธิ`;
+
+        return { approved, transferIn, transferOut, encumbered, disbursed, remaining };
+      }
+
+      function renderTable() {
+        const rows = getFiltered();
+        const totals = renderSummary(rows);
+        const q = state.query.trim();
+
+        const hasActiveFilter = Boolean(
+          q || state.fy !== 'all' || state.category !== 'all' || state.moo !== 'all' || state.status !== 'all'
+        );
+        elReset.disabled = !hasActiveFilter;
+        elSearchClear.classList.toggle('visible', q.length > 0);
+        elResultMeta.innerHTML = `แสดง <strong>${fmtInt(rows.length)}</strong> จาก ${fmtInt(DATA.length)} รายการ`;
+
+        sortHeaders.forEach((th) => {
+          const isSorted = th.dataset.sort === state.sortKey;
+          th.classList.toggle('sorted', isSorted);
+          const ind = th.querySelector('.sort-indicator');
+          if (ind) {
+            ind.textContent = isSorted ? (state.sortDir === 'asc' ? '▲' : '▼') : '↕';
+          }
+        });
+
+        if (rows.length === 0) {
+          elTable.hidden = true;
+          elEmpty.hidden = false;
+          elTbody.innerHTML = '';
+          elTfoot.innerHTML = '';
+          return;
+        }
+
+        elTable.hidden = false;
+        elEmpty.hidden = true;
+
+        const bodyHtml = rows.map((r) => {
+          const isSelected = r.id === state.selectedId;
+          const fyCls = r.fiscal_year === '2569' ? 'fy-2569' : 'fy-2570';
+          const numCls = (val, redIfPositive) => {
+            if (val === 0) return 'num num-zero';
+            return redIfPositive ? 'num num-red' : 'num';
+          };
+
+          return `
+            <tr data-id="${r.id}" class="${isSelected ? 'selected' : ''}" tabindex="0" role="button" aria-label="ดูรายละเอียด ${escapeHtml(r.project)}">
+              <td><span class="fy-pill ${fyCls}">${escapeHtml(r.fiscal_year)}</span></td>
+              <td class="project-cell">
+                <div class="project-name">${highlightText(r.project, q)}</div>
+                <div class="project-sub">
+                  <span>${escapeHtml(r.category)}</span>
+                  <span>•</span>
+                  <span>${highlightText(r.moo_label, q)}</span>
+                </div>
+              </td>
+              <td class="code-cell">${highlightText(r.code, q)}</td>
+              <td class="${numCls(r.approved, false)}">${fmtMoney(r.approved)}</td>
+              <td class="${numCls(r.transfer_in, false)}">${fmtMoney(r.transfer_in)}</td>
+              <td class="${numCls(r.transfer_out, true)}">${fmtMoney(r.transfer_out)}</td>
+              <td class="${numCls(r.encumbered, true)}">${fmtMoney(r.encumbered)}</td>
+              <td class="${numCls(r.disbursed, false)}">${fmtMoney(r.disbursed)}</td>
+              <td class="${r.remaining > 0 ? 'num num-strong' : 'num num-zero'}">${fmtMoney(r.remaining)}</td>
+              <td><span class="status-badge ${statusClass(r.status)}">${escapeHtml(r.status)}</span></td>
+            </tr>
+          `;
+        }).join('');
+
+        elTbody.innerHTML = bodyHtml;
+
+        elTfoot.innerHTML = `
+          <tr>
+            <td colspan="3">รวมตามเงื่อนไขที่ค้นหา (${fmtInt(rows.length)} รายการ)</td>
+            <td class="num">${fmtMoney(totals.approved)}</td>
+            <td class="num">${fmtMoney(totals.transferIn)}</td>
+            <td class="num ${totals.transferOut > 0 ? 'num-red' : ''}">${fmtMoney(totals.transferOut)}</td>
+            <td class="num ${totals.encumbered > 0 ? 'num-red' : ''}">${fmtMoney(totals.encumbered)}</td>
+            <td class="num">${fmtMoney(totals.disbursed)}</td>
+            <td class="num">${fmtMoney(totals.remaining)}</td>
+            <td></td>
+          </tr>
+        `;
+      }
+
+      function openDrawer(id) {
+        const item = DATA.find((d) => d.id === id);
+        if (!item) return;
+        state.selectedId = id;
+
+        const fyCls = item.fiscal_year === '2569' ? 'fy-2569' : 'fy-2570';
+        elDrawerBadges.innerHTML = `
+          <span class="fy-pill ${fyCls}">ปีงบประมาณ พ.ศ. ${escapeHtml(item.fiscal_year)}</span>
+          <span class="status-badge ${statusClass(item.status)}" style="margin-left:6px;">${escapeHtml(item.status)}</span>
+        `;
+        elDrawerTitle.textContent = item.project;
+
+        const net = item.net_budget;
+        const disbPct = net > 0 ? Math.min(100, (item.disbursed / net) * 100) : 0;
+        const encPct = net > 0 ? Math.min(100 - disbPct, (item.encumbered / net) * 100) : 0;
+        const usedPct = (disbPct + encPct).toFixed(1);
+
+        elDrawerBody.innerHTML = `
+          <div class="detail-section">
+            <h3 class="detail-section-title">ข้อมูลจำแนกงบประมาณ</h3>
+            <dl class="detail-list">
+              <dt>รหัสงบประมาณ (e-GP)</dt>
+              <dd>
+                <span class="code-copy-row">
+                  <span style="font-family: var(--mono);">${escapeHtml(item.code)}</span>
+                  <button type="button" class="copy-mini-btn" id="copy-egp-btn" data-code="${escapeHtml(item.code)}">คัดลอกรหัส</button>
+                </span>
+              </dd>
+              <dt>งาน</dt>
+              <dd>${escapeHtml(item.work)}</dd>
+              <dt>รายจ่าย</dt>
+              <dd>${escapeHtml(item.expense)}</dd>
+              <dt>ประเภทรายจ่าย</dt>
+              <dd>${escapeHtml(item.category)}</dd>
+              <dt>พื้นที่ดำเนินงาน</dt>
+              <dd>${escapeHtml(item.moo_label)}</dd>
+              <dt>เอกสารอ้างอิง</dt>
+              <dd>${escapeHtml(item.source_file)} (หน้า ${item.page}/7)</dd>
+            </dl>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">รายละเอียดงบประมาณ (บาท)</h3>
+            <div class="budget-breakdown">
+              <div class="budget-row">
+                <span>งบประมาณอนุมัติ</span>
+                <span class="val">${fmtMoney(item.approved)}</span>
+              </div>
+              <div class="budget-row">
+                <span>โอนเพิ่ม</span>
+                <span class="val">${fmtMoney(item.transfer_in)}</span>
+              </div>
+              <div class="budget-row">
+                <span>โอนลด</span>
+                <span class="val ${item.transfer_out > 0 ? 'num-red' : ''}">${fmtMoney(item.transfer_out)}</span>
+              </div>
+              <div class="budget-row">
+                <span>ผูกพัน</span>
+                <span class="val ${item.encumbered > 0 ? 'num-red' : ''}">${fmtMoney(item.encumbered)}</span>
+              </div>
+              <div class="budget-row">
+                <span>เบิกจ่าย</span>
+                <span class="val" style="${item.disbursed > 0 ? 'color: var(--green);' : ''}">${fmtMoney(item.disbursed)}</span>
+              </div>
+              <div class="budget-row">
+                <span>งบประมาณคงเหลือ</span>
+                <span class="val">${fmtMoney(item.remaining)}</span>
+              </div>
+            </div>
+
+            <div class="progress-bar-wrap">
+              <div class="progress-label-row">
+                <span>สัดส่วนการใช้จ่าย (เบิกจ่าย + ผูกพัน)</span>
+                <strong>${usedPct}%</strong>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-seg-disb" style="width:${disbPct}%"></div>
+                <div class="progress-seg-enc" style="width:${encPct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const copyBtn = document.getElementById('copy-egp-btn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => {
+            const code = copyBtn.dataset.code;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(code).then(() => {
+                copyBtn.textContent = 'คัดลอกแล้ว';
+                setTimeout(() => { copyBtn.textContent = 'คัดลอกรหัส'; }, 1600);
+              }).catch(() => {
+                copyBtn.textContent = 'เลือกเพื่อคัดลอก';
+              });
+            }
+          });
+        }
+
+        elDrawer.classList.add('open');
+        elBackdrop.classList.add('open');
+        elDrawer.setAttribute('aria-hidden', 'false');
+        elBackdrop.setAttribute('aria-hidden', 'false');
+        renderTable();
+      }
+
+      function closeDrawer() {
+        state.selectedId = null;
+        elDrawer.classList.remove('open');
+        elBackdrop.classList.remove('open');
+        elDrawer.setAttribute('aria-hidden', 'true');
+        elBackdrop.setAttribute('aria-hidden', 'true');
+        renderTable();
+      }
+
+      function resetAllFilters() {
+        state.query = '';
+        state.fy = 'all';
+        state.category = 'all';
+        state.moo = 'all';
+        state.status = 'all';
+        elSearch.value = '';
+        elCategory.value = 'all';
+        elMoo.value = 'all';
+        elStatus.value = 'all';
+        segButtons.forEach((btn) => {
+          const active = btn.dataset.fy === 'all';
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+        renderTable();
+      }
+
+      // Event bindings
+      elSearch.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        renderTable();
+      });
+
+      elSearchClear.addEventListener('click', () => {
+        state.query = '';
+        elSearch.value = '';
+        elSearch.focus();
+        renderTable();
+      });
+
+      segButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.fy = btn.dataset.fy;
+          segButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+          renderTable();
+        });
+      });
+
+      elCategory.addEventListener('change', (e) => {
+        state.category = e.target.value;
+        renderTable();
+      });
+
+      elMoo.addEventListener('change', (e) => {
+        state.moo = e.target.value;
+        renderTable();
+      });
+
+      elStatus.addEventListener('change', (e) => {
+        state.status = e.target.value;
+        renderTable();
+      });
+
+      elReset.addEventListener('click', resetAllFilters);
+      elEmptyReset.addEventListener('click', resetAllFilters);
+
+      sortHeaders.forEach((th) => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortKey === key) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortKey = key;
+            state.sortDir = ['approved', 'transfer_in', 'transfer_out', 'encumbered', 'disbursed', 'remaining'].includes(key) ? 'desc' : 'asc';
+          }
+          renderTable();
+        });
+      });
+
+      elTbody.addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) openDrawer(Number(tr.dataset.id));
+      });
+
+      elTbody.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const tr = e.target.closest('tr[data-id]');
+          if (tr) {
+            e.preventDefault();
+            openDrawer(Number(tr.dataset.id));
+          }
+        }
+      });
+
+      elDrawerClose.addEventListener('click', closeDrawer);
+      elBackdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.selectedId !== null) {
+          closeDrawer();
+        }
+      });
+
+      populateFilterOptions();
+      renderTable();
+
+      // --- Local Development Plan (2571-2575) & Main Menu Tabs ---
+      const rawPlanPayload = JSON.parse(document.getElementById('plan-data').textContent);
+      const PLAN_ISSUES = (rawPlanPayload && Array.isArray(rawPlanPayload.issues)) ? rawPlanPayload.issues : [];
+      const PLAN_AGENCIES = (rawPlanPayload && Array.isArray(rawPlanPayload.agencies)) ? rawPlanPayload.agencies : [];
+      const PLAN_OBJS = (rawPlanPayload && Array.isArray(rawPlanPayload.objs)) ? rawPlanPayload.objs : [];
+      const PLAN_OUTS = (rawPlanPayload && Array.isArray(rawPlanPayload.outs)) ? rawPlanPayload.outs : [];
+      const PLAN_DATA = (rawPlanPayload && Array.isArray(rawPlanPayload.rows)) ? rawPlanPayload.rows.map((r) => {
+        const b71 = r[7] || 0, b72 = r[8] || 0, b73 = r[9] || 0, b74 = r[10] || 0, b75 = r[11] || 0;
+        const moos = Array.isArray(r[14]) ? r[14] : [];
+        return {
+          id: r[0],
+          issue_no: r[1],
+          issue: PLAN_ISSUES[r[1] - 1] || '',
+          seq: r[2],
+          page: r[3],
+          project: r[4],
+          objective: PLAN_OBJS[r[5]] || '',
+          target: r[6] || '',
+          b71, b72, b73, b74, b75,
+          total: b71 + b72 + b73 + b74 + b75,
+          outcome: PLAN_OUTS[r[12]] || '',
+          agency: PLAN_AGENCIES[r[13]] || '',
+          moos,
+          moo_label: moos.length ? moos.map((m) => `หมู่ที่ ${m}`).join(', ') : 'ทั้งตำบล/ไม่ระบุหมู่'
+        };
+      }) : [];
+
+      const planState = {
+        activeView: 'budget',
+        query: '',
+        year: 'all',
+        issue: 'all',
+        agency: 'all',
+        moo: 'all',
+        sortKey: 'issue_no',
+        sortDir: 'asc',
+        selectedId: null
+      };
+
+      const elHeaderMeta = document.getElementById('header-meta');
+      const elViewBudget = document.getElementById('view-budget');
+      const elViewPlan = document.getElementById('view-plan');
+      const navTabs = Array.from(document.querySelectorAll('.nav-tab'));
+
+      const elPlanSearch = document.getElementById('plan-search-input');
+      const elPlanSearchClear = document.getElementById('plan-search-clear');
+      const elPlanIssue = document.getElementById('plan-filter-issue');
+      const elPlanAgency = document.getElementById('plan-filter-agency');
+      const elPlanMoo = document.getElementById('plan-filter-moo');
+      const elPlanReset = document.getElementById('plan-reset-filters');
+      const elPlanEmptyReset = document.getElementById('plan-empty-reset-btn');
+      const elPlanResultMeta = document.getElementById('plan-result-meta');
+      const elPlanTbody = document.getElementById('plan-table-body');
+      const elPlanTfoot = document.getElementById('plan-table-foot');
+      const elPlanEmpty = document.getElementById('plan-empty-state');
+      const elPlanTable = document.getElementById('plan-table');
+      const planYrBtns = Array.from(document.querySelectorAll('.plan-yr-btn'));
+      const planSortHeaders = Array.from(document.querySelectorAll('#plan-table thead th.sortable'));
+
+      function switchView(view) {
+        planState.activeView = view;
+        const isBudget = view === 'budget';
+        elViewBudget.hidden = !isBudget;
+        elViewPlan.hidden = isBudget;
+        navTabs.forEach((tab) => {
+          const active = tab.dataset.view === view;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        if (elHeaderMeta) {
+          elHeaderMeta.textContent = isBudget
+            ? 'รายงานงบประมาณคงเหลือ ประจำเดือนกันยายน • ข้อมูล ณ วันที่พิมพ์ 14/12/2569'
+            : 'แผนพัฒนาท้องถิ่น (พ.ศ. 2571 – 2575) แบบ ผ.01 และ ผ.02 • ส่วนที่ 3';
+        }
+        if (state.selectedId !== null || planState.selectedId !== null) {
+          planState.selectedId = null;
+          closeDrawer();
+          renderPlanTable();
+        }
+      }
+
+      navTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchView(tab.dataset.view));
+      });
+
+      function populatePlanFilters() {
+        PLAN_ISSUES.forEach((label, idx) => {
+          const opt = document.createElement('option');
+          opt.value = String(idx + 1);
+          opt.textContent = label;
+          elPlanIssue.appendChild(opt);
+        });
+
+        const sortedAgencies = Array.from(new Set(PLAN_DATA.map((d) => d.agency))).sort((a, b) => a.localeCompare(b, 'th'));
+        sortedAgencies.forEach((ag) => {
+          const opt = document.createElement('option');
+          opt.value = ag;
+          opt.textContent = ag;
+          elPlanAgency.appendChild(opt);
+        });
+
+        const mooSet = new Set();
+        let hasNoMoo = false;
+        PLAN_DATA.forEach((d) => {
+          if (d.moos.length > 0) d.moos.forEach((m) => mooSet.add(m));
+          else hasNoMoo = true;
+        });
+        Array.from(mooSet).sort((a, b) => a - b).forEach((m) => {
+          const opt = document.createElement('option');
+          opt.value = String(m);
+          opt.textContent = `หมู่ที่ ${m}`;
+          elPlanMoo.appendChild(opt);
+        });
+        if (hasNoMoo) {
+          const opt = document.createElement('option');
+          opt.value = 'none';
+          opt.textContent = 'ทั้งตำบล/ไม่ระบุหมู่';
+          elPlanMoo.appendChild(opt);
+        }
+      }
+
+      function getFilteredPlan() {
+        const q = planState.query.trim().toLowerCase();
+        const yrKeyMap = { '2571': 'b71', '2572': 'b72', '2573': 'b73', '2574': 'b74', '2575': 'b75' };
+        const filtered = PLAN_DATA.filter((item) => {
+          if (planState.year !== 'all' && !(item[yrKeyMap[planState.year]] > 0)) return false;
+          if (planState.issue !== 'all' && String(item.issue_no) !== planState.issue) return false;
+          if (planState.agency !== 'all' && item.agency !== planState.agency) return false;
+          if (planState.moo !== 'all') {
+            if (planState.moo === 'none') {
+              if (item.moos.length > 0) return false;
+            } else if (!item.moos.includes(Number(planState.moo))) {
+              return false;
+            }
+          }
+          if (q) {
+            const hay = [
+              item.project, item.objective, item.target, item.outcome,
+              item.agency, item.issue, item.moo_label
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const dir = planState.sortDir === 'asc' ? 1 : -1;
+        filtered.sort((a, b) => {
+          const va = a[planState.sortKey];
+          const vb = b[planState.sortKey];
+          if (typeof va === 'number' && typeof vb === 'number') {
+            return (va - vb) * dir || (a.id - b.id);
+          }
+          const cmp = String(va).localeCompare(String(vb), 'th');
+          return cmp !== 0 ? cmp * dir : (a.id - b.id);
+        });
+        return filtered;
+      }
+
+      function renderPlanSummary(rows) {
+        let s71 = 0, s72 = 0, s73 = 0, s74 = 0, s75 = 0, stot = 0;
+        let c71 = 0, c72 = 0, c73 = 0, c74 = 0, c75 = 0;
+        rows.forEach((r) => {
+          s71 += r.b71; if (r.b71 > 0) c71++;
+          s72 += r.b72; if (r.b72 > 0) c72++;
+          s73 += r.b73; if (r.b73 > 0) c73++;
+          s74 += r.b74; if (r.b74 > 0) c74++;
+          s75 += r.b75; if (r.b75 > 0) c75++;
+          stot += r.total;
+        });
+        document.getElementById('plan-kpi-count').textContent = fmtInt(rows.length);
+        document.getElementById('plan-kpi-count-sub').textContent = `จากทั้งหมด ${fmtInt(PLAN_DATA.length)} โครงการ`;
+        document.getElementById('plan-kpi-total').textContent = fmtInt(stot);
+        document.getElementById('plan-kpi-71').textContent = fmtInt(s71);
+        document.getElementById('plan-kpi-71-cnt').textContent = `${fmtInt(c71)} โครงการ`;
+        document.getElementById('plan-kpi-72').textContent = fmtInt(s72);
+        document.getElementById('plan-kpi-72-cnt').textContent = `${fmtInt(c72)} โครงการ`;
+        document.getElementById('plan-kpi-73').textContent = fmtInt(s73);
+        document.getElementById('plan-kpi-73-cnt').textContent = `${fmtInt(c73)} โครงการ`;
+        document.getElementById('plan-kpi-74').textContent = fmtInt(s74);
+        document.getElementById('plan-kpi-74-cnt').textContent = `${fmtInt(c74)} โครงการ`;
+        document.getElementById('plan-kpi-75').textContent = fmtInt(s75);
+        document.getElementById('plan-kpi-75-cnt').textContent = `${fmtInt(c75)} โครงการ`;
+        return { s71, s72, s73, s74, s75, stot };
+      }
+
+      function renderPlanTable() {
+        const rows = getFilteredPlan();
+        const totals = renderPlanSummary(rows);
+        const q = planState.query.trim();
+
+        const hasActive = Boolean(
+          q || planState.year !== 'all' || planState.issue !== 'all' || planState.agency !== 'all' || planState.moo !== 'all'
+        );
+        elPlanReset.disabled = !hasActive;
+        elPlanSearchClear.classList.toggle('visible', q.length > 0);
+        elPlanResultMeta.innerHTML = `แสดง <strong>${fmtInt(rows.length)}</strong> จาก ${fmtInt(PLAN_DATA.length)} รายการ`;
+
+        planSortHeaders.forEach((th) => {
+          const isSorted = th.dataset.planSort === planState.sortKey;
+          th.classList.toggle('sorted', isSorted);
+          const ind = th.querySelector('.sort-indicator');
+          if (ind) ind.textContent = isSorted ? (planState.sortDir === 'asc' ? '▲' : '▼') : '↕';
+        });
+
+        if (rows.length === 0) {
+          elPlanTable.hidden = true;
+          elPlanEmpty.hidden = false;
+          elPlanTbody.innerHTML = '';
+          elPlanTfoot.innerHTML = '';
+          return;
+        }
+
+        elPlanTable.hidden = false;
+        elPlanEmpty.hidden = true;
+
+        const cellAmt = (val) => val > 0 ? `<td class="num">${fmtInt(val)}</td>` : `<td class="num num-zero">-</td>`;
+
+        elPlanTbody.innerHTML = rows.map((r) => {
+          const isSel = r.id === planState.selectedId;
+          return `
+            <tr data-plan-id="${r.id}" class="${isSel ? 'selected' : ''}" tabindex="0" role="button" aria-label="ดูรายละเอียด ${escapeHtml(r.project)}">
+              <td><span class="issue-pill iss-${r.issue_no}">ประเด็น ${r.issue_no} • #${r.seq}</span></td>
+              <td class="project-cell">
+                <div class="project-name">${highlightText(r.project, q)}</div>
+                <div class="project-sub">
+                  <span>${highlightText(r.moo_label, q)}</span>
+                  <span>•</span>
+                  <span>หน้า ${r.page}/63</span>
+                </div>
+              </td>
+              <td class="agency-cell">${highlightText(r.agency, q)}</td>
+              ${cellAmt(r.b71)}
+              ${cellAmt(r.b72)}
+              ${cellAmt(r.b73)}
+              ${cellAmt(r.b74)}
+              ${cellAmt(r.b75)}
+              <td class="num num-strong">${fmtInt(r.total)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        elPlanTfoot.innerHTML = `
+          <tr>
+            <td colspan="3">รวมตามเงื่อนไขที่ค้นหา (${fmtInt(rows.length)} โครงการ)</td>
+            <td class="num">${fmtInt(totals.s71)}</td>
+            <td class="num">${fmtInt(totals.s72)}</td>
+            <td class="num">${fmtInt(totals.s73)}</td>
+            <td class="num">${fmtInt(totals.s74)}</td>
+            <td class="num">${fmtInt(totals.s75)}</td>
+            <td class="num">${fmtInt(totals.stot)}</td>
+          </tr>
+        `;
+      }
+
+      function openPlanDrawer(id) {
+        const item = PLAN_DATA.find((d) => d.id === id);
+        if (!item) return;
+        state.selectedId = null;
+        planState.selectedId = id;
+
+        elDrawerBadges.innerHTML = `
+          <span class="issue-pill iss-${item.issue_no}">ประเด็นการพัฒนาที่ ${item.issue_no}</span>
+          <span class="status-badge st-remaining" style="margin-left:6px;">แบบ ผ.02 ลำดับที่ ${item.seq}</span>
+        `;
+        elDrawerTitle.textContent = item.project;
+
+        const yrRow = (yr, val) => `
+          <div class="budget-row">
+            <span>ปีงบประมาณ พ.ศ. ${yr}</span>
+            <span class="val ${val === 0 ? 'num-zero' : ''}">${val > 0 ? fmtInt(val) + ' บาท' : '-'}</span>
+          </div>
+        `;
+
+        elDrawerBody.innerHTML = `
+          <div class="detail-section">
+            <h3 class="detail-section-title">ข้อมูลทั่วไปของโครงการ</h3>
+            <dl class="detail-list">
+              <dt>ประเด็นการพัฒนา</dt>
+              <dd>${escapeHtml(item.issue)}</dd>
+              <dt>หน่วยงานรับผิดชอบ</dt>
+              <dd>${escapeHtml(item.agency)}</dd>
+              <dt>พื้นที่ดำเนินงาน</dt>
+              <dd>${escapeHtml(item.moo_label)}</dd>
+              <dt>เอกสารอ้างอิง</dt>
+              <dd>ส่วนที่ 3.pdf (แบบ ผ.02 หน้า ${item.page}/63)</dd>
+            </dl>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">วัตถุประสงค์</h3>
+            <p class="detail-prose">${escapeHtml(item.objective)}</p>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">เป้าหมาย (ผลผลิตของโครงการ)</h3>
+            <p class="detail-prose">${escapeHtml(item.target)}</p>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">ผลที่คาดว่าจะได้รับ</h3>
+            <p class="detail-prose">${escapeHtml(item.outcome)}</p>
+          </div>
+
+          <div class="detail-section">
+            <h3 class="detail-section-title">งบประมาณแผนพัฒนา 5 ปี (พ.ศ. 2571 – 2575)</h3>
+            <div class="budget-breakdown">
+              ${yrRow('2571', item.b71)}
+              ${yrRow('2572', item.b72)}
+              ${yrRow('2573', item.b73)}
+              ${yrRow('2574', item.b74)}
+              ${yrRow('2575', item.b75)}
+              <div class="budget-row">
+                <span>รวมงบประมาณ 5 ปี</span>
+                <span class="val">${fmtInt(item.total)} บาท</span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        elDrawer.classList.add('open');
+        elBackdrop.classList.add('open');
+        elDrawer.setAttribute('aria-hidden', 'false');
+        elBackdrop.setAttribute('aria-hidden', 'false');
+        renderPlanTable();
+      }
+
+      function resetPlanFilters() {
+        planState.query = '';
+        planState.year = 'all';
+        planState.issue = 'all';
+        planState.agency = 'all';
+        planState.moo = 'all';
+        elPlanSearch.value = '';
+        elPlanIssue.value = 'all';
+        elPlanAgency.value = 'all';
+        elPlanMoo.value = 'all';
+        planYrBtns.forEach((b) => {
+          const act = b.dataset.yr === 'all';
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
+        renderPlanTable();
+      }
+
+      elPlanSearch.addEventListener('input', (e) => {
+        planState.query = e.target.value;
+        renderPlanTable();
+      });
+
+      elPlanSearchClear.addEventListener('click', () => {
+        planState.query = '';
+        elPlanSearch.value = '';
+        elPlanSearch.focus();
+        renderPlanTable();
+      });
+
+      planYrBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          planState.year = btn.dataset.yr;
+          planYrBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('active', act);
+            b.setAttribute('aria-pressed', String(act));
+          });
+          renderPlanTable();
+        });
+      });
+
+      elPlanIssue.addEventListener('change', (e) => { planState.issue = e.target.value; renderPlanTable(); });
+      elPlanAgency.addEventListener('change', (e) => { planState.agency = e.target.value; renderPlanTable(); });
+      elPlanMoo.addEventListener('change', (e) => { planState.moo = e.target.value; renderPlanTable(); });
+      elPlanReset.addEventListener('click', resetPlanFilters);
+      elPlanEmptyReset.addEventListener('click', resetPlanFilters);
+
+      planSortHeaders.forEach((th) => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.planSort;
+          if (planState.sortKey === key) {
+            planState.sortDir = planState.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            planState.sortKey = key;
+            planState.sortDir = ['b71', 'b72', 'b73', 'b74', 'b75', 'total'].includes(key) ? 'desc' : 'asc';
+          }
+          renderPlanTable();
+        });
+      });
+
+      elPlanTbody.addEventListener('click', (e) => {
+        const tr = e.target.closest('tr[data-plan-id]');
+        if (tr) openPlanDrawer(Number(tr.dataset.planId));
+      });
+
+      elPlanTbody.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const tr = e.target.closest('tr[data-plan-id]');
+          if (tr) {
+            e.preventDefault();
+            openPlanDrawer(Number(tr.dataset.planId));
+          }
+        }
+      });
+
+      // Ensure closing drawer also clears plan selection
+      const clearPlanSelectionOnClose = () => {
+        if (planState.selectedId !== null) {
+          planState.selectedId = null;
+          renderPlanTable();
+        }
+      };
+      elDrawerClose.addEventListener('click', clearPlanSelectionOnClose);
+      elBackdrop.addEventListener('click', clearPlanSelectionOnClose);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && planState.selectedId !== null) {
+          planState.selectedId = null;
+          closeDrawer();
+          renderPlanTable();
+        }
+      });
+
+      populatePlanFilters();
+      renderPlanTable();
+    })();
+  </script>
+</body>
+</html>
